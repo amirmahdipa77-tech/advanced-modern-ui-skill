@@ -1,0 +1,111 @@
+---
+name: advanced-modern-web-ui
+description: >-
+  Design and build the BEST website / web-app UI — clean, minimal, simple, complete, with total creative freedom. Web ONLY, fully self-contained (native Android has its own separate skill: advanced-modern-ui). Colors FREE (monochrome + one accent is a first-class option, never mandatory); the web's famous clean animations (View Transitions, scroll-driven, Motion springs, GSAP, Lenis, FLIP) kept jelly-smooth; pixel-precise 1px linework; hard Core Web Vitals targets and strict weight budgets — ultra-fast, ultra-light, smooth on every device.
+---
+
+# Advanced Modern Web UI — Web Skill (v1, condensed)
+
+Mission: the best UI this site can have. Clean, minimal, simple, complete, modern — at the level of Linear, Stripe, Vercel, Apple on the web. Precise rules, zero fluff.
+
+## 1. Principles
+- **Best fit wins:** the look follows the product, audience, content — never a template.
+- **Clean & minimal:** nothing on screen without a job; one focus per view; generous whitespace; calm hierarchy.
+- **Simple:** first-time visitors succeed without thinking; one obvious primary action per view.
+- **Complete:** every view ships loading / empty / error / success states; every form validates kindly.
+- **Consistent:** one design language per site — tokens, components, corners, icons, motion.
+- **Real icons only** (one family, §7); emoji in user content, never in UI chrome.
+- **Performance is design:** a slow or janky page is a design bug (§5 is mandatory).
+
+## 2. The reference feel (baseline, adaptable)
+Clean neutrals — white / light gray / black / deep charcoal (warm tints allowed, never required). Content in grouped cards on a quiet background; one hero may invert (dark on light or light on dark) with the key message/figure big and quiet. Navigation: slim sticky header (solid surface + hairline) or a **floating pill dock** for app-like products (full-pill radius, soft shadow, filled active pill). Thin outline icons. Accents tiny and soft — never a color flood.
+
+## 3. Colors — free, one method
+No house palette, no forced scheme.
+1. The product's world nominates the hue family.
+2. Structure: neutral ramp (bg → surface → raised → border → text-2 → text-1) + ONE primary accent (+ ≤1 support) + semantics for meaning only.
+3. **Monochrome option (often the best):** white/black/gray ramp + exactly one accent. Use whenever the product doesn't need expressive color.
+4. **Expressive option:** media/content carries color while chrome stays neutral — or a real 2–3 hue brand palette. Most pixels stay neutral either way.
+5. Ramps, not random shades: accent needs solid / soft (8–12% tint) / border / on-accent steps. Dark theme designed, not inverted: higher surfaces lighter.
+6. Contrast law: body ≥ 4.5:1, large ≥ 3:1, both themes, verified (Radix Colors / Open Color scales help).
+7. Tokens in **CSS custom properties** (`--bg, --surface, --raised, --border, --text-1, --text-2, --accent, --accent-soft, --danger…`), theme via `data-theme` + `prefers-color-scheme` default. Never scatter hex in components.
+
+## 4. Foundations
+- **Spacing:** base 4; values from 4/8/12/16/20/24/32/40/48/64/96. Page padding 20 (mobile) → 32+ (desktop); content max-width 1120–1200 (reading 680–760); section gaps 48–96 on landing, 24–32 in apps. Proximity = meaning.
+- **Type:** one family (Inter default; a character font when personality demands; **Vazirmatn** for Persian). Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
+- **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill dock/nav (full), modals/sheets (16–20), hero media (16), avatars/pills (full). Nested radius = outer − padding (min 4).
+- **Depth:** ONE language — flat + 1px borders, OR single soft shadows, OR tonal steps. Floating elements (dock, menus, modals) may always use one soft shadow.
+- **Layout:** CSS Grid/Flex, container queries for components, mobile-first breakpoints (~640 / 900 / 1200). Lists for content, grids for visual media. Sticky = header/dock only.
+
+### Linework — pixel-precise (hard rule)
+- Borders/dividers = **1px** (`border: 1px solid var(--border)`); retina hairlines (`0.5px` where supported) for the finest separators.
+- One stroke weight per role: borders 1px · input outline 1px idle / 2px focus-visible · icon stroke 1.5–2px · table rules 1px. Siblings never mix.
+- Dividers align to content start; table row rules span consistently; no border+shadow doubles on one edge.
+- Line color = border token only; accent thick lines exist only as focus rings (2px accent, 2px offset, `:focus-visible`).
+
+## 5. Web performance law (hard targets — Moto G-class, throttled 4G)
+- **Core Web Vitals:** LCP ≤ 1.8s (never > 2.5s) · INP ≤ 200ms · CLS ≤ 0.05 (never > 0.1). Zero shift: width/height or aspect-ratio on every image/embed; fonts metric-matched.
+- **Budgets:** initial JS ≤ 150KB gzip (content) / ≤ 200KB (apps) · CSS ≤ 50KB gzip · hero image ≤ 150KB. Route-level code splitting; lazy-load below-fold and heavy widgets (maps, charts, editors) on intersection/interaction.
+- **Architecture by need:** static/content → SSG (Astro, Next static) with islands; app-like → SSR/ISR where first paint or SEO matters; never a heavy SPA for a page that could be static. Semantic HTML + landmarks always.
+- **Images:** AVIF/WebP, `srcset`/`sizes`, never larger than display box ×2; `fetchpriority="high"` ONLY on the LCP image; rest `loading="lazy" decoding="async"`.
+- **Fonts:** subset, `font-display: swap`, preload primary weight only.
+- **Runtime:** animate transform/opacity only; handlers passive/tiny; tasks chunked < 50ms; long lists virtualized; `content-visibility: auto` for long pages. Third parties deferred, consent-gated, never render-blocking. Hashed immutable assets + long cache; service worker only if offline/PWA is a product feature.
+- **Verify:** Lighthouse + WebPageTest mindset on throttled mid-range — not on the dev machine's fiber.
+
+## 6. Motion — the web's famous animations, clean edition
+Character: **jelly** — spring physics with a whisper of overshoot on playful elements, clean damping elsewhere; the same numbers as any sibling product (press .55/900 · switch .62/700 · indicator slide .72/480 · sheet .78/380 · entrance .85/350 in spring terms; CSS/tween equivalents: micro 120–180ms, transitions 200–320ms, exits ×0.7). Motion explains change; transform/opacity only; everything interruptible; `prefers-reduced-motion` → 120ms fades.
+
+| Technique | Use | Notes |
+|---|---|---|
+| **View Transitions API** | page/state morphs, shared elements (card → detail) | the modern web signature; `view-transition-name` pairs; fallback = fade |
+| **Scroll-driven animations** (CSS `animation-timeline: scroll()/view()`) | reveals, parallax-lite, progress, header shrink | zero JS cost; small amplitudes |
+| **Motion (Framer Motion)** | React: springs, `layout`/`layoutId`, gestures | first choice in React apps |
+| **GSAP + ScrollTrigger** | landing/marketing: pinned scenes, timelines, SVG draw | landing pages only; clean up triggers |
+| **Lenis** | buttery smooth scroll on landing/portfolio | never in app UIs; off for reduced-motion |
+| **FLIP** (Motion/GSAP Flip/hand-rolled) | reorder, filter, grid↔list morphs | transform only |
+| **Reveal system** (IntersectionObserver + CSS) | fade-up sections/cards, stagger 24ms, max ~8, rise 12–16px | once-only, subtle |
+| **Micro-interactions** | hover tints/shifts (120ms), press scale .98, counters, skeleton shimmer, Lottie success | one delight per view |
+| **Hero text reveal** | split word/line rise on headlines | headlines only |
+
+Banned: scroll-jacking in apps, autoplay carousels, cursor trails, blocking preloaders, parallax on width/height/top, animating layout properties.
+
+## 7. Components — pro spec (all states: default/hover/focus-visible/active/disabled/loading/error)
+- **Primary button:** accent bg, h 48–52, radius 10–12, 15.5/600, padding-x 22; hover = 5% darker/lighter; active = scale .98; one per view. **Secondary:** surface + 1px border. **Ghost:** text only. **Icon button:** 40–44 box, icon 22–24.
+- **Input:** h 50–54, radius 10–12, label above (13/500), helper/error below (12.5); focus = accent border + soft ring; error = danger border + message; correct `type`/`autocomplete` always.
+- **Card:** padding 16–20, radius 12, separator per depth language; hover (if clickable) = border-accent tint or translateY(−2px) + soft shadow, 150ms. Design the signature card first.
+- **Header/nav:** h 56–64, solid surface + hairline bottom, or floating pill dock (radius full, soft shadow, filled active pill). Mobile nav = sheet/menu, never a cramped row.
+- **Modal:** radius 16–20, padding 24, scrim black 40%, scale-in .96→1 + fade 180ms; Esc/backdrop dismiss; focus trapped. **Menu/popover:** radius 12, item h 40–44, scale-in from anchor 150ms.
+- **Table:** hairline row rules, sticky header, row hover tint, numeric columns right-aligned with tabular figures; on mobile → cards, never horizontal squeeze.
+- **Chip/tag:** h 32–36, radius 8 or pill, 13.5/500; selected = accent-soft + accent text or filled.
+- **Toast:** bottom (above dock), inverted surface, radius 10, one line + optional action, 3–4s.
+- **Skeleton:** exact silhouettes, surface color, pulse 1200ms or slow shimmer; swap with 150–200ms crossfade, zero shift. **Empty:** icon 48 + line + action. **Error:** human words + retry.
+- **Badge:** 11–12/600 pill, semantic soft bg. **Avatar:** circle, image or initials on accent-soft; 32/40/48/64.
+- **Icons:** one family — [Iconify](https://iconify.design) (200k+, one API) · [Lucide](https://lucide.dev) · [Phosphor](https://phosphoricons.com) · [Heroicons](https://heroicons.com) · [Tabler](https://tabler.io/icons) · [Remix](https://remixicon.com) · [Simple Icons](https://simpleicons.org) (brands). Inline SVG, `currentColor`, sizes 20/24/28–32. Animated sets: Iconify `svg-spinners`, `line-md`.
+- **Assets:** illustrations one style recolored (unDraw, Storyset, Open Peeps, Humaaans, DrawKit, Blush); photos via API (Openverse, Pexels, Unsplash, Pixabay); avatars DiceBear API or initials; crafted motion from LottieFiles (dotLottie ≤ 500KB), Rive.
+
+## 8. RTL / Persian & accessibility
+- RTL via logical properties (`margin-inline-start`, `inset-inline`, `text-align: start`) + `dir="rtl"` — layout mirrors for free; directional icons mirror manually.
+- Vazirmatn; one digit policy per product; Jalali dates via a real library; bidi isolation for usernames/URLs/codes; +15% text expansion — flexible containers.
+- A11y: contrast §3; full keyboard navigation with visible `:focus-visible`; landmarks + one h1 + real buttons/links; aria-labels on icon-only actions; state never by color alone; survives 200% zoom / 1.3× text.
+
+## 9. Workflow
+1. Know the product: audience, content, one primary action per view, the feeling.
+2. Fix the mini design system: palette (§3), corners, depth, icon family, motion character — as CSS tokens before building views.
+3. Structure (semantic HTML) → components (§7, all states) → views → responsive passes.
+4. States pass → motion pass (§6) → performance pass (§5, measured) → dark + RTL passes.
+5. Self-review (§10) against the best site in the category.
+
+## 10. Checklist
+- [ ] Look fits THIS product; palette by the method; contrast verified; both themes designed
+- [ ] Clean & minimal; one focus per view; spacing rhythm; corners 8–12 (big only: dock/modals/hero/avatars/pills)
+- [ ] Linework: true 1px, one weight per role, aligned, no doubles; focus rings visible
+- [ ] Components in every state (incl. hover + focus-visible); forms labeled & kind; signature card first
+- [ ] Complete: skeleton / empty / error / success everywhere; zero layout shift
+- [ ] Motion: famous-clean techniques only, jelly springs, transform/opacity, interruptible, reduced-motion path
+- [ ] Performance measured: LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 on throttled mid-range; budgets respected; lazy + split; **fast and light on every device**
+- [ ] One icon family, one font family; semantic landmarks; full keyboard path
+- [ ] (fa) Vazirmatn, RTL logical properties, Jalali, digit policy
+
+---
+*AmPa Studio — the web. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
+*v1 — web only, condensed. Native Android has its own skill: advanced-modern-ui.*
