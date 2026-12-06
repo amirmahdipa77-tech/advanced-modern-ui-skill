@@ -10,6 +10,7 @@ Mission: the best UI this site can have. Clean, minimal, simple, complete, moder
 
 ## 1. Principles
 - **Best fit wins:** the look follows the product, audience, content — never a template.
+- **Original per product (hard rule):** every site's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over.
 - **Clean & minimal:** nothing on screen without a job; one focus per view; generous whitespace; calm hierarchy.
 - **Simple:** first-time visitors succeed without thinking; one obvious primary action per view.
 - **Complete:** every view ships loading / empty / error / success states; every form validates kindly.
@@ -17,25 +18,48 @@ Mission: the best UI this site can have. Clean, minimal, simple, complete, moder
 - **Real icons only** (from SVGIconify, §7); emoji in user content, never in UI chrome.
 - **Performance is design:** a slow or janky page is a design bug (§5 is mandatory).
 
+### Naming — when the product has no name yet
+Inventing the name is part of the job; never ship a placeholder or a generic working title.
+- **Banned — the overused name pool:** Nova, Echo, Lumina, Nexus, Pulse, Orbit, Aura, Zenith, Flux, Vertex, Halo, Lyra — and their translations, respellings and compounds. If it sounds like a generated startup name, it is wrong.
+- **The name must be NEW and EARNED:** derived from THIS product's core action, benefit, object or world — real-word roots, a true metaphor, Persian/English wordplay, an honest compound. It should hint at what the product does or how it feels, and mean something a user can repeat.
+- **Tests before proposing:** 1–2 words · easy to say and spell in the market's language · not a famous existing product in the same space · works as an icon wordmark. Propose the name with one line on why it fits this product exactly.
+
+### Site icon — when the product has no icon yet
+- **The user provided one → use theirs, exactly, always.** No redrawing, no "improving".
+- **No icon and you can generate images →** generate a bespoke icon/logo mark for THIS product: clean, minimal, one clear glyph/metaphor from the product's subject, the product's accent, no text, no clutter, legible at 16px favicon size.
+- **No icon and no image generation →** build it with code: a clean inline SVG mark (paths/shapes), same rules — one glyph, minimal, product-true.
+- Never ship a default framework favicon, a stock glyph, or a letter-in-a-box placeholder as the final icon.
+
 ## 2. The reference feel (baseline, adaptable)
-Clean neutrals — white / light gray / black / deep charcoal (warm tints allowed, never required). Content in grouped cards on a quiet background; one hero may invert (dark on light or light on dark) with the key message/figure big and quiet. Navigation: slim sticky header (solid surface + hairline) or a **floating pill dock** for app-like products (full-pill radius, soft shadow, filled active pill). Thin outline icons. Accents tiny and soft — never a color flood.
+Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero may invert (dark on light or light on dark) with the key message/figure big and quiet. Navigation: slim sticky header (solid surface + hairline) or a **floating pill dock** for app-like products (full-pill radius, soft shadow, filled active pill). Thin outline icons. Accents tiny and soft — never a color flood.
 
 ## 3. Colors — free, one method
 No house palette, no forced scheme.
 1. The product's world nominates the hue family.
 2. Structure: neutral ramp (bg → surface → raised → border → text-2 → text-1) + ONE primary accent (+ ≤1 support) + semantics for meaning only.
-3. **Monochrome option (often the best):** white/black/gray ramp + exactly one accent. Use whenever the product doesn't need expressive color.
-4. **Expressive option:** media/content carries color while chrome stays neutral — or a real 2–3 hue brand palette. Most pixels stay neutral either way.
-5. Ramps, not random shades: accent needs solid / soft (8–12% tint) / border / on-accent steps. Dark theme designed, not inverted: higher surfaces lighter.
-6. Contrast law: body ≥ 4.5:1, large ≥ 3:1, both themes, verified (Radix Colors / Open Color scales help).
-7. Tokens in **CSS custom properties** (`--bg, --surface, --raised, --border, --text-1, --text-2, --accent, --accent-soft, --danger…`), theme via `data-theme` + `prefers-color-scheme` default. Never scatter hex in components.
+3. **Not all monochrome (hard rule):** a fully monochrome site is NOT a finished design, and monochrome is never the style — it is only the stage. Neutrals hold the chrome; COLOR does the talking: a real accent used meaningfully, plus supporting hues wherever content calls for them, present on every page — not sprinkled on one. Clean and controlled, never a color flood.
+4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned; a Claude-cream tint may appear only as a small surface/accent detail, never as the page background.
+5. **Approved color pool (pick per product — dozens of clean hues):** bold red · Telegram blue (#2AABEE family) · moss/swamp green · Claude cream (surfaces only) · plus the wider clean pool — teals, cyans, ambers, oranges, pinks, limes, warm grays — always ramped (rule 6) and contrast-checked. The product's world picks from the pool; taste decides, the pool keeps it clean.
+6. Ramps, not random shades: accent needs solid / soft (8–12% tint) / border / on-accent steps. Dark theme designed, not inverted: higher surfaces lighter.
+7. Contrast law: body ≥ 4.5:1, large ≥ 3:1, both themes, verified (Radix Colors / Open Color scales help).
+8. Tokens in **CSS custom properties** (`--bg, --surface, --raised, --border, --text-1, --text-2, --accent, --accent-soft, --danger…`), theme via `data-theme` + `prefers-color-scheme` default. Never scatter hex in components.
+9. **Theme purity (hard rule):** a light theme STAYS light — dark colors appear only as text and tiny accents; no big dark blocks or repeated dark surfaces (a single deliberate hero inversion is the only exception). A dark theme STAYS dark — light colors only as text and tiny accents, no big light blocks. Each theme's own family owns ~90% of the pixels.
+10. **No matte colors (hard rule):** matte, dusty, desaturated color schemes are banned. Hues stay CLEAN and CLEAR — alive and true, with saturation kept honest; a "soft" accent means an alpha tint of that same clear hue, never a grayed-out version of it. Muted tones exist only where meaning demands (disabled states, secondary text — from the neutral ramp, not chromatic gray). Clean, awesome, minimal: clarity of color, smallness of footprint.
 
 ## 4. Foundations
 - **Spacing:** base 4; values from 4/8/12/16/20/24/32/40/48/64/96. Page padding 20 (mobile) → 32+ (desktop); content max-width 1120–1200 (reading 680–760); section gaps 48–96 on landing, 24–32 in apps. Proximity = meaning.
+- **Density discipline (hard rule):** spacing separates — it never empties. Page padding stays **20** on mobile / 32 on desktop; cards and sections stretch to the container lines, never narrower with hollow margins at the sides; gaps come only from the §4 scale and are never inflated to "fill" a page. A page that looks half-empty with content floating in the middle is a bug: compose the full width, balance the density, let content own the space.
 - **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — first that fits the feel/weights wins; a user-named font always wins. Latin-only: Inter default; a character font when personality demands. Self-host subset woff2. Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill dock/nav (full), modals/sheets (16–20), hero media (16), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language — flat + 1px borders, OR single soft shadows, OR tonal steps. Floating elements (dock, menus, modals) may always use one soft shadow.
 - **Layout:** CSS Grid/Flex, container queries for components, mobile-first breakpoints (~640 / 900 / 1200). Lists for content, grids for visual media. Sticky = header/dock only.
+
+### Alignment & sizes — one exact system (hard rule)
+- **Everything aligns:** all elements sit on the 4px grid and share the page's alignment lines — one left/right edge per column, card edges flush, baselines consistent across siblings. Nothing floats off-grid; a misaligned edge is a bug, not a style.
+- **Size relationships are a ladder, not guesses:** component heights from one ladder (32/40/48/56/64), icon size paired to its text (icon ≈ 1.3–1.5× the label size; nav icon 22–24 with 13–14 label), avatar/badge/pill sizes scale together, radius grows with the element (small 8 → card 12 → modal 16–20). The same relationships hold on every page.
+- **Optical over mathematical:** icons/text optically centered (asymmetric glyphs nudged); equal visual weight beats equal pixels.
+- **No clashing extras:** one element, one job — never stack multiple add-ons (badge + dot + ribbon + overlay) competing on the same spot, or decoration fighting content. If two extras collide, one is removed. Whitespace separates; overlays are rare and purposeful.
+- **Space resilience (hard rule):** the layout must NEVER break when space runs short. Icon+text pairs keep a guaranteed gap (≥ 8px) and the text flexes — `min-width: 0` on flex children, never fixed widths on text containers. Every component defines its shortage behaviour in advance: truncate with ellipsis, wrap, or stack — chosen per component, never accidental overflow, overlap or squeezed glyphs. Stress-test with the longest realistic labels, narrow viewports and 200% zoom before calling a view done.
 
 ### Linework — pixel-precise (hard rule)
 - Borders/dividers = **1px** (`border: 1px solid var(--border)`); retina hairlines (`0.5px` where supported) for the finest separators.
@@ -86,7 +110,7 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 - **Table:** hairline row rules, sticky header, row hover tint, numeric columns right-aligned with tabular figures; on mobile → cards, never horizontal squeeze.
 - **Chip/tag:** h 32–36, radius 8 or pill, 13.5/500; selected = accent-soft + accent text or filled.
 - **Toast:** bottom (above dock), inverted surface, radius 10, one line + optional action, 3–4s.
-- **Skeleton:** exact silhouettes, surface color, pulse 1200ms or slow shimmer; swap with 150–200ms crossfade, zero shift. **Empty:** icon 48 + line + action. **Error:** human words + retry.
+- **Skeleton:** exact silhouettes, surface color, pulse 1200ms or slow shimmer; swap with 150–200ms crossfade, zero shift. **Spinners (hard rule):** when a spinner is needed, take a clean SVG spinner from SVGIconify's spinner libraries (`svg-spinners` / `line-md`), accent-tinted, sized to context — never a default browser/framework spinner. **Empty:** icon 48 + line + action. **Error:** human words + retry.
 - **Badge:** 11–12/600 pill, semantic soft bg. **Avatar:** circle, image or initials on accent-soft; 32/40/48/64.
 - **Icons:** **[SVGIconify](https://svgiconify.com) — that source is mandatory** (343K+ free SVG icons from 240 libraries; export SVG/PNG/JSX/Base64, no account), never simple/old icon sets or stock packs from elsewhere. **No forced library:** use whichever SVGIconify icons fit each need and the product — just keep them CLEAN and visually consistent (similar stroke/style across the site; Solar, Mingcute, Phosphor, Iconamoon, Hugeicons, Lucide are the clean modern libraries to hunt in). Inline the exported SVG (or JSX in frameworks), `currentColor`, sizes 20/24/28–32. Brands: the Simple Icons library, also on SVGIconify. Animated: the `svg-spinners` / `line-md` libraries, also there.
 - **Assets:** illustrations one style recolored (unDraw, Storyset, Open Peeps, Humaaans, DrawKit, Blush); photos via API (Openverse, Pexels, Unsplash, Pixabay); avatars DiceBear API or initials; crafted motion from LottieFiles (dotLottie ≤ 500KB), Rive.
@@ -104,7 +128,17 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 5. Self-review (§10) against the best site in the category.
 
 ## 10. Checklist
-- [ ] Look fits THIS product; palette by the method; contrast verified; both themes designed
+- [ ] Look fits THIS product; palette from the approved pool; contrast verified; both themes designed
+- [ ] Background NOT cream; design NOT all-monochrome (real color story on every page); NO purple anywhere
+- [ ] Theme purity: light theme stays light, dark theme stays dark — the opposite family only as text/tiny accents
+- [ ] No matte/dusty colors — hues clean and clear, soft = alpha tint of the clear hue, never grayed
+- [ ] Space resilience: icon+text gaps guaranteed, `min-width: 0` flex text, shortage behaviour (truncate/wrap/stack) defined and stress-tested with long labels
+- [ ] Alignment & sizes: everything on-grid and flush, size ladder + icon/text ratios consistent, no clashing stacked extras
+- [ ] Original design for THIS product's subject — a signature element of its own, not a recycled generic template
+- [ ] Name (if the product had none): brand-new, meaningful, earned from the product — never from the banned cliché pool (Nova, Echo, …)
+- [ ] Icon: user's own if provided; otherwise generated (if possible) or code-built SVG — bespoke, clean, minimal; never a default/stock favicon
+- [ ] Density: content stretches to the container lines, no hollow side margins, no inflated gaps — the page feels composed, not empty
+- [ ] Spinners: clean SVGIconify spinner-library picks, accent-tinted — no default spinner look
 - [ ] Clean & minimal; one focus per view; spacing rhythm; corners 8–12 (big only: dock/modals/hero/avatars/pills)
 - [ ] Linework: true 1px, one weight per role, aligned, no doubles; focus rings visible
 - [ ] Components in every state (incl. hover + focus-visible); forms labeled & kind; signature card first
