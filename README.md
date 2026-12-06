@@ -1,48 +1,38 @@
-# Advanced Modern UI — AI Skill for Native Android
+# Advanced Modern UI — AI Skills for Native Android & Web
 
-> **One file that teaches any AI to design beautiful native Android UI.**
-> Clean, minimal, simple, complete — a custom design language. **Never Material 3.**
-> By **AmPa Studio** · Android only — for the web, see the separate skill: [advanced-modern-web-ui-skill](https://github.com/amirmahdipa77-tech/advanced-modern-web-ui-skill)
+> **Two skills, one repo.** Each teaches any AI to design beautiful UI in the AmPa Studio language:
+> clean, minimal, simple, complete — colors free, motion jelly-smooth, linework pixel-precise, ultra-light and fast on every device.
+> By **AmPa Studio**
 
-`SKILL.md` is a ready-to-use AI skill — condensed, precise and complete. Give it to Claude, GPT, Gemini, Cursor, Copilot — any AI that builds your app — and it will design and code native Android UI in this language: clean neutral surfaces (white / gray / black / charcoal), grouped cards (restrained 8–12 radius), a floating pill bottom bar, thin outline icons, quiet accents, generous whitespace, **pixel-precise 1px linework**, and **jelly-smooth spring animations engineered to never jank or hang** — ultra-light and smooth on every device, 2–3GB-RAM phones included.
+| Skill | For | File |
+|---|---|---|
+| **Advanced Modern UI** | Native Android apps (Kotlin/Compose, Java/Views) — custom design, **never Material 3** | [`SKILL.md`](SKILL.md) |
+| **Advanced Modern Web UI** | Websites & web apps — famous clean web animations, hard Core Web Vitals limits | [`web/SKILL.md`](web/SKILL.md) |
 
-Colors are completely free: no fixed palette, no forced scheme. Monochrome + one accent is a first-class option; full brand color is another. The skill teaches the *method*, not a cage.
+The two skills are **separate documents** — each is self-contained and condensed (precise + complete, no fluff). Use only the one for your platform, or both for a product that ships an app and a site in one design language.
 
-## Quick start (30 seconds)
+## Quick start (30 seconds, per skill)
 
-1. Download **`SKILL.md`**.
-2. Drop it into your project (or paste it into your AI chat / agent skills folder).
+1. Download the `SKILL.md` for your platform (Android: root — Web: `web/` folder).
+2. Drop it into your project, or paste it into your AI chat / agent skills folder.
 3. Ask for UI normally — the skill does the rest.
 
-Works with any native Android stack:
+Works with Claude, GPT, Gemini, Cursor, Copilot — any AI. Android skill: any native stack (Compose, Views, Java). Web skill: any modern stack (HTML/CSS/JS, React/Next, Vue/Nuxt, Svelte, Astro).
 
-| Stack | How the AI applies it |
-|---|---|
-| **Kotlin + Jetpack Compose** | Custom theme tokens + fully custom composables (no Material components' look) |
-| **Kotlin / Java + Views (XML)** | Same design language via custom drawables, styles and layouts |
-| Any other native Android language | The design rules are stack-agnostic; only the code changes |
+## What both skills share
+
+- A color **method**, not a cage: neutrals + one disciplined accent; **monochrome + one accent** is a first-class option, full brand color is another — never mandatory either way
+- Corner discipline: **8–12 radius normally**, big rounding only for important pieces (pill nav/dock, sheets/modals, hero, avatars)
+- **Pixel-precise linework**: true 1px hairlines, one stroke weight per role, aligned dividers
+- **Jelly spring motion** with exact physics numbers — smooth, interruptible, never janky
+- **Ultra-light & fast**: strict performance laws (Android: zero-jank engineering + adaptive quality for low-end phones · Web: LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 + weight budgets)
+- Complete states everywhere (skeleton / empty / error / success), icon & asset sources, Persian/RTL rules, accessibility minimums, and a pre-delivery checklist
 
 ## Example prompts
 
-- «با این اسکیل، صفحه اصلی اپم رو بساز» — Build my app's home screen using this skill.
+- «با اسکیل اندروید، صفحه اصلی اپم رو بساز» — Build my app's home screen with the Android skill.
+- «با اسکیل وب، لندینگ پیج محصولم رو بساز» — Build my landing page with the Web skill.
 - «این صفحه رو طبق اسکیل بازطراحی کن» — Redesign this screen following the skill.
-- «یه باتم‌بار شناور کپسولی مثل اسکیل بساز» — Make a floating pill bottom bar like the skill describes.
-
-## What's inside SKILL.md
-
-- The soft-minimal reference feel + full creative freedom per product; a color **method** (monochrome-friendly, never mandatory)
-- Corner discipline: **8–12 radius normally**, big rounding only for important pieces (pill bar, sheets, hero, avatars)
-- **Pixel-precise linework**: true 1px hairlines, one stroke weight per role, aligned dividers
-- Android execution: custom design system, edge-to-edge, adaptive icon & splash, predictive back, adaptive layouts
-- Full component spec — every state designed; loading (skeleton) / empty / error / success — complete, never half-done
-- A **spring-physics motion system** (exact stiffness/damping table) — jelly-smooth and interruptible
-- A **zero-jank, ultra-light performance law**: deferred state reads, graphicsLayer animation, stable list keys, sized images, Baseline Profiles, adaptive quality per device tier — verified on low-end devices
-- Icon sources (Iconify, Lucide, Phosphor, Tabler…), illustration & asset sites, Lottie/Rive for crafted moments
-- Persian / RTL rules (Vazirmatn, Jalali, mirroring) + accessibility minimums + a pre-delivery checklist
-
-## The one hard rule
-
-**No Material 3 look — ever.** Native Android code, 100% custom design. Everything else is freedom.
 
 ---
 *AmPa Studio — simple, clean, built to last.*
