@@ -1,7 +1,7 @@
 ---
 name: advanced-modern-ui
 description: >-
-  Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language), then web and mini apps. Load this skill for ANY UI work. Colors are FREE — no fixed palette, no forced scheme: monochrome (white/black/grays) + one accent is one strong option, full color is another; pick what fits THIS product, cleanly. Motion is jelly-smooth spring physics, engineered to never jank or hang. Linework (borders, dividers, strokes) is pixel-precise. Apps are ultra-light and smooth on EVERY device, low-end included. Corners restrained (8–12 normal radius). Floating pill bottom bar, grouped cards, generous whitespace, quiet confidence.
+  Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language) AND the web, in the SAME design language (this skill covers both — never split them): web-native execution, Core-Web-Vitals fast, with the web's famous clean animations. Load this skill for ANY UI work. Colors are FREE — no fixed palette, no forced scheme: monochrome (white/black/grays) + one accent is one strong option, full color is another; pick what fits THIS product, cleanly. Motion is jelly-smooth spring physics, engineered to never jank or hang. Linework (borders, dividers, strokes) is pixel-precise. Apps are ultra-light and smooth on EVERY device, low-end included. Corners restrained (8–12 normal radius). Floating pill bottom bar, grouped cards, generous whitespace, quiet confidence.
 ---
 
 # Advanced Modern UI — Design Skill (v2)
@@ -101,6 +101,52 @@ Native **Kotlin + Jetpack Compose** as the toolkit, **fully custom design** on t
 - **Details:** `contentDescription` on every actionable icon; font scaling to 1.3× without breakage; RTL mirroring; haptics on key actions (confirm on success, light impact on primary taps — never on scroll); scroll behavior smooth with over-scroll tint matched to theme.
 - **Images:** Coil with exact-size requests, crossfade 200ms, surface-color placeholders, memory+disk cache default. Posters/covers get the product's image radius (8–12) and a fixed aspect ratio — no layout shift ever.
 
+## 5B. WEB — the same language, web-native execution
+
+The web is NOT a separate skill and NOT a different look: same design language (§1–§4: same tokens, same color method, same corner discipline, same precise linework, same pill-nav idea adapted as a floating dock/header pill, same grouped cards), executed with web-native technology at extreme speed. A user who knows the Android app must recognize the web app instantly — and vice versa.
+
+### Stack & architecture
+- **Tokens in CSS custom properties** (`--bg, --surface, --border, --text, --accent, --r-card…`) generated from the same source as the Android theme — one design system, two renderers. Dark theme via `prefers-color-scheme` + a manual toggle that sets `data-theme`.
+- **Framework by need, performance always:** static/content → SSG (Astro/Next static) with islands of interactivity; app-like → React/Vue/Svelte with SSR/ISR where SEO or first paint matters; never ship a heavy SPA for a page that could be static HTML.
+- **Modern CSS first:** container queries, `:has()`, cascade layers, logical properties (RTL for free), `color-mix()` for tints, nesting — reach for JS only when CSS genuinely can't.
+- **Semantic HTML + landmarks** (`header/nav/main/footer`, one `h1`, real buttons/links) — accessibility and SEO are structure, not afterthoughts.
+
+### Web performance law (hard targets, measured on Moto G-class + throttled 4G)
+- **Core Web Vitals:** LCP ≤ 1.8s (never above 2.5s), INP ≤ 200ms, CLS ≤ 0.05 (never above 0.1). Zero layout shift: every image/embed has width/height or aspect-ratio reserved.
+- **Budgets:** initial JS ≤ 150KB gzip for content sites (≤ 200KB for real apps), CSS ≤ 50KB gzip, hero image ≤ 150KB. Code-split by route; lazy-load everything below the fold and every heavy widget (maps, charts, editors) on interaction or intersection.
+- **Images:** AVIF/WebP with `srcset`/`sizes`, `fetchpriority="high"` ONLY on the LCP image, `loading="lazy"` + `decoding="async"` on the rest. No image ships larger than its display box ×2.
+- **Fonts:** subset + `font-display: swap` (or optional), preload only the primary weight, system-font fallback metrics matched (`size-adjust`) so swap doesn't shift layout.
+- **Rendering:** critical CSS inlined or first-loaded; no render-blocking third parties; analytics/tags deferred and consent-gated; preconnect to real origins only.
+- **Interaction:** handlers passive and tiny; expensive work in rAF or off the main thread; long tasks split (< 50ms chunks); virtualized long lists.
+- **Caching:** immutable hashed assets with long cache headers, HTML revalidated; service worker only when offline/PWA behavior is a product feature — not by default.
+
+### The web's famous animations — clean edition
+Use the celebrated web motion toolkit, kept inside the §7 jelly discipline (springs, transform/opacity only, exits faster, reduced-motion respected):
+
+| Technique | Use it for | Notes |
+|---|---|---|
+| **View Transitions API** (`document.startViewTransition`, CSS `view-transition-name`) | page-to-page and state morphs — THE modern web signature move | shared elements (card → detail hero) with matching names; fallback = fade |
+| **Scroll-driven animations** (`animation-timeline: scroll()` / `view()`) | reveal-on-scroll, parallax-lite, progress bars, header shrink | pure CSS, zero JS cost; keep amplitudes small and clean |
+| **Motion (Framer Motion)** springs + `layout` / `layoutId` | React apps: layout animation, shared-element, gesture (drag/swipe) | same stiffness/damping numbers as the §7 table |
+| **GSAP + ScrollTrigger** | marketing/landing pages: pinned scenes, sequenced storytelling, SVG line-draw | one timeline per scene; kill triggers on unmount; never on app-like UIs where springs suffice |
+| **Lenis** smooth scrolling | landing pages & portfolios that want buttery scroll | disable on app UIs and for reduced-motion; never hijack native scroll in tools |
+| **FLIP technique** (via Motion/GSAP Flip or hand-rolled) | list reordering, filtering, grid↔list morphs | measure–invert–play; transform only |
+| **Reveal systems** (IntersectionObserver + CSS classes) | fade-up stagger for sections/cards (24ms stagger, max ~8) | the classic clean SaaS entrance; once-only, subtle (12–16px rise) |
+| **Micro-interactions** | magnetic hover (desktop, subtle), button shine/press, animated counters, skeleton shimmer, success checks (Lottie) | one delight per view, maximum |
+| **Text effects** | word/line split reveal on hero headlines (SplitText/manual spans), gradient-free type masks | headlines only; body text never animates |
+
+Banned on the web too: janky parallax (non-transform), autoplay carousels, cursor trails, preloader screens that block content, scroll-jacking in apps, animating `width/height/top/left`.
+
+### Web components parity
+Same spec as §6 with web states added: hover (tint/shift 120ms), `:focus-visible` ring (2px accent at 2px offset — keyboard users always see focus), active press (scale .98). Header: slim, sticky, blur-free (solid surface + hairline border) or the floating pill dock for app-like products. Tables: hairline row rules (§4 linework), sticky header row, zebra never (use spacing/hover). Forms: identical label/helper/error pattern as Android.
+
+### Web checklist (adds to §14)
+- [ ] Same tokens/language as the Android app — side-by-side they are obviously one product
+- [ ] CWV measured (lab + field mindset): LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 on throttled mid-range
+- [ ] Budgets respected: JS/CSS/image weights; route-level code splitting; lazy below-fold
+- [ ] Animations from the famous-clean table only; transform/opacity; reduced-motion path works
+- [ ] Keyboard: full navigation, visible focus, logical tab order; semantic landmarks; RTL via logical properties
+
 ## 6. Components — pro spec
 
 - **Primary button:** accent bg, on-accent text, height 50 (48 min), radius 10–12, text 15.5/600, horizontal padding 20. Pressed: scale 0.98 or 6% darker. Loading: spinner replaces label, width unchanged. Disabled: 40% alpha, no shadow.
@@ -161,7 +207,7 @@ The UI must hold the display's full rate (60/90/120Hz) during scroll, animation 
 - **Release builds are the truth:** test performance ONLY in release + R8/minify; use Baseline Profiles (generate and ship) for startup and key journeys; Macrobenchmark for scroll/animation verification on real journeys.
 - **Startup:** cold start budget < 1.5s to first meaningful frame on mid-range hardware: lazy-init SDKs, no blocking work in `Application.onCreate`, splash exits on first frame readiness.
 - **Memory:** bitmaps sized to their display box (Coil `size()`), no full-res decodes for thumbnails; watch for leaks in long sessions.
-- **Web (when applicable):** same law — transform/opacity only, `content-visibility`, virtualized lists, images sized + lazy, JS bundles code-split; INP < 200ms, CLS = 0.
+- **Web:** the full web performance law lives in §5B (CWV targets, budgets, splitting) — it is mandatory there, not a summary.
 
 ### Lightweight & smooth on EVERY device (hard rule)
 The app must feel premium on a flagship AND on a 2–3GB-RAM budget phone. Design and budget for the weakest device, then let strong devices enjoy the headroom.

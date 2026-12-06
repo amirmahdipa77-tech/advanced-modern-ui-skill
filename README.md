@@ -20,7 +20,7 @@ Works with any native Android stack:
 | **Kotlin / Java + Views (XML)** | Same design language via custom drawables, styles and layouts |
 | Any other Android language | The design rules are stack-agnostic; only the code changes |
 
-Also usable for web and mini apps — Android is the priority, the language travels.
+**Web is built in — same skill, same language.** A dedicated web section (§5B) covers web-native execution of the identical design system: CSS-token themes shared with Android, hard Core Web Vitals targets (LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05), strict JS/CSS/image budgets, and the web's famous clean animations — View Transitions, scroll-driven animations, Motion springs, GSAP ScrollTrigger, Lenis, FLIP — kept jelly-smooth and jank-free. Mini apps follow the web rules.
 
 ## Example prompts
 
