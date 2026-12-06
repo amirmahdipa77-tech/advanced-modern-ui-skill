@@ -41,6 +41,19 @@ Inventing the name is part of the job; never ship a placeholder or a generic wor
 ## 2. The reference feel (baseline, adaptable)
 Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero surface may invert (dark on light or light on dark) carrying the key figure in big quiet numbers. Navigation = **docked bottom bar** by default (§5) — solid, clean, soft-moving; floating **glass** only for online/social apps. Thin outline icons. Accents tiny and soft (a dot, a caption, one filled pill) — never a color flood.
 
+### Reference layout DNA — arrangement only (the model)
+Borrow the ARRANGEMENT of the reference family exactly; corners stay OUR rule (8–12, §4) and colors stay OUR discipline (§3) — only the composition is taken:
+- **One calm column** with generous top breathing room; header = title/greeting at the start + 1–2 small round icon buttons at the end, nothing else competing.
+- **Search as a quiet pill** directly under the header, when search matters.
+- **Hero = one big quiet number/figure** with a small delta chip; a compact stat card may carry a mini chart (tiny bars / sparkline) — data drawn small and tidy, never a dashboard explosion.
+- **Sections:** a title row (name at start, quiet "see all" at end) → grouped cards; two-column mini-cards for visual items, single-column rows for tasks and lists.
+- **Rows with a start-edge accent spine:** a thin vertical accent bar, title, one line of meta, an avatar cluster, the time quiet at the end — everything baseline-aligned.
+- **Timeline composition:** a narrow hour gutter (gray, tabular numbers) + event cards aligned to their hours; a date strip on top with the selected day as a filled pill.
+- **Segmented period control** above charts; a chart is ONE clean line, a soft area fill in the accent tint, hairline gridlines, one floating tooltip card at the selected point.
+- **Chat/AI composition:** a centered calm hero (small mark + greeting) or straight into messages; suggestion rows as quiet outlined pills; the composer is one rounded bar at the bottom with + and mic/send at its ends.
+- **Quick entry as a sheet card** floating over dimmed content: the big value, ONE primary button, nothing else.
+Compose every view from these moves before inventing new ones — precision in the small alignments is what makes it feel expensive.
+
 ## 3. Colors — free, one method
 No house palette, no forced scheme.
 1. Let the product's world nominate the hue family.
@@ -53,6 +66,7 @@ No house palette, no forced scheme.
 8. Accent discipline: primary actions, active states, key highlights only.
 9. **Theme purity (hard rule):** a light theme STAYS light — dark colors appear only as text and tiny accents; no big dark blocks or repeated dark surfaces (a single deliberate hero inversion is the only exception). A dark theme STAYS dark — light colors only as text and tiny accents, no big light blocks. Each theme's own family owns ~90% of the pixels.
 10. **No matte colors (hard rule):** matte, dusty, desaturated color schemes are banned. Hues stay CLEAN and CLEAR — alive and true, with saturation kept honest; a "soft" accent means an alpha tint of that same clear hue, never a grayed-out version of it. Muted tones exist only where meaning demands (disabled states, secondary text — from the neutral ramp, not chromatic gray). Clean, awesome, minimal: clarity of color, smallness of footprint.
+11. **Few colors, never childish (hard rule):** the chrome palette is neutrals + ONE accent + semantics — that is all. Screens splashed with many unrelated hues, rainbow categories or playful multicolor chrome are banned outright; color variety lives inside CONTENT (photos, covers, avatars), never in the UI's own paint. Restrained, tasteful color is the look.
 
 Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green `#0E9F6E` · dark mono bg `#0A0A0B`, surface `#161618`, raised `#202023`, border white 8%, text `#F5F5F4`/`#A1A1AA`.
 
@@ -115,7 +129,7 @@ Switching light ↔ dark MUST animate with Telegram's famous circular reveal —
 - **Numbers:** 500–650ms, FastOutSlowIn (or spring 0.9/300 on the radius — NO overshoot, a reveal stays clean); system bar colors crossfade at the midpoint; the capture must never block input — take it in the same frame as the tap.
 - **Edges:** automatic theme changes (schedule/system, no tap) = 200ms crossfade, no reveal. Capture failure (secure/FLAG_SECURE windows) = crossfade fallback. Reduced-motion = 150ms fade. The bitmap is released the moment the animation ends — zero retained memory, zero jank (§7 law applies).
 
-**Performance law (mandatory):** budget ≤ 8ms/frame at 120Hz (16ms at 60Hz) on a mid-range device, release build only.
+**Performance law (mandatory):** EXTREME speed is the standard — every journey must feel instant; if the user can perceive waiting, it is not done. Budget ≤ 8ms/frame at 120Hz (16ms at 60Hz) on a mid-range device, release build only.
 - Animate ONLY transform/alpha via `graphicsLayer` — never layout properties, never in composition.
 - Defer state reads into `graphicsLayer {}` / `offset {}` lambdas / draw scope. Stable params (`@Immutable`, value params, method refs); `remember` computed objects; `derivedStateOf` for fast-changing derivations.
 - Lazy lists: stable `key` + `contentType`, lightweight items, pre-sized images.
@@ -140,6 +154,7 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 - [ ] Background NOT cream; design NOT all-monochrome (real color story on every screen); NO purple or neon anywhere
 - [ ] Theme purity: light theme stays light, dark theme stays dark — the opposite family only as text/tiny accents
 - [ ] No matte/dusty colors — hues clean and clear, soft = alpha tint of the clear hue, never grayed
+- [ ] Layout follows the reference DNA (arrangement borrowed, corners ours); few-colors discipline — no childish multicolor chrome
 - [ ] Space resilience: icon+text gaps guaranteed, no fixed-width text containers, shortage behaviour (truncate/wrap/stack) defined and stress-tested with long labels
 - [ ] Alignment & sizes: everything on-grid and flush, size ladder + icon/text ratios consistent, no clashing stacked extras
 - [ ] Original design for THIS product's subject — a signature element of its own, not a recycled generic template
