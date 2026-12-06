@@ -4,6 +4,6 @@ The web skill lives in this folder as **SKILL.md** — a self-contained, condens
 
 Give SKILL.md to any AI (Claude, GPT, Gemini, Cursor, Copilot) and ask for your site — it does the rest.
 
-For native Android, use the Android skill in the repo root (../SKILL.md).
+For native Android, use the Android skill in the android/ folder (../android/SKILL.md).
 
 *AmPa Studio — simple, clean, built to last.*
