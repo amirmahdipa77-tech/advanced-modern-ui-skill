@@ -4,7 +4,7 @@ description: >-
   Design and build the BEST native Android UI — Kotlin / Jetpack Compose (or Java/Views) with a fully CUSTOM design system. Never Material 3's look, ever. Clean, minimal, simple, complete; colors FREE (monochrome + one accent is a first-class option, never mandatory); jelly-smooth spring motion; pixel-precise linework; ultra-light and smooth on EVERY device. Android ONLY — the web has its own separate skill (advanced-modern-web-ui).
 ---
 
-# Advanced Modern UI — Native Android Skill (v3, condensed)
+# Advanced Modern UI — Native Android Skill (v4, condensed)
 
 Mission: the best UI this product can have. Clean, minimal, simple, complete, modern — executed natively, at the level of the best apps on the Play Store. Every rule below is precise; nothing here is decoration.
 
@@ -49,7 +49,7 @@ Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green
 
 ## 5. Android execution
 Native **Kotlin + Jetpack Compose** (Java/Views: same design via custom drawables/styles — every rule is stack-agnostic).
-- **Theme first:** `AppColors` (light+dark), `AppTypography`, `AppShapes` as own objects/CompositionLocals. Zero ad-hoc hex/dp in screens.
+- **Theme first:** `AppColors` (light+dark), `AppTypography`, `AppShapes` as own objects/CompositionLocals. Zero ad-hoc hex/dp in screens. Theme switching animates with the Telegram circular reveal (§7 — mandatory).
 - **Component kit before screens** (§6, all states), then screens are assembly.
 - **Edge-to-edge** (`enableEdgeToEdge`, `WindowInsets.safeDrawing`), bar-icon contrast per theme.
 - **Navigation:** custom pill bar (3–5 destinations) on phones; matching custom rail / list-detail via window size classes on tablets/foldables; predictive back enabled and respected.
@@ -75,6 +75,13 @@ Character: **jelly** — soft springs, a whisper of overshoot on playful element
 
 **Spring table (Compose `spring()`):** press feedback 0.55/900 · switch 0.62/700 · drag snap-back 0.65/500 · tab/segmented slide 0.72/480 · sheet open 0.78/380 · item entrance 0.85/350 · dismiss = tween 180ms (exits faster) · numbers/progress = tween 600–900ms FastOutSlowIn (numbers never bounce).
 Overshoot only on press/toggle/snap-back — never on text, numbers, page transitions. Pages: shared-element where identities match, else fade + 12px slide, 250–320ms. Lists: stagger 24ms, max 8; placement springs on reorder. Drag follows finger 1:1. Everything interruptible; reduced-motion → 120ms fades. Haptics sync with landings, key actions only.
+
+### Theme-change animation — Telegram circular reveal (mandatory, every app)
+Switching light ↔ dark MUST animate with Telegram's famous circular reveal — a plain instant swap or a flat fade is not acceptable. Adapt the details to the product's character, never drop the reveal itself.
+- **The effect:** a circle grows from the exact center of the theme toggle the user tapped (sun/moon icon, settings row — wherever the tap happened) and the NEW theme is revealed inside the expanding circle until it covers the farthest corner; the old theme stays outside the circle until covered. Reverse direction (dark→light) = same growing circle from the same origin.
+- **Implementation (Compose):** 1) capture the current screen into a bitmap (`captureToImage()` on the root, or draw the root into a bitmap); 2) swap the theme tokens underneath; 3) draw the OLD-theme bitmap full-screen on top, clipped to the region OUTSIDE the circle (clip path = full rect minus circle); 4) animate the radius 0 → distance-to-farthest-corner. Views/Java: same recipe with a screenshot bitmap + `clipOutPath` circle on a full-screen overlay view.
+- **Numbers:** 500–650ms, FastOutSlowIn (or spring 0.9/300 on the radius — NO overshoot, a reveal stays clean); system bar colors crossfade at the midpoint; the capture must never block input — take it in the same frame as the tap.
+- **Edges:** automatic theme changes (schedule/system, no tap) = 200ms crossfade, no reveal. Capture failure (secure/FLAG_SECURE windows) = crossfade fallback. Reduced-motion = 150ms fade. The bitmap is released the moment the animation ends — zero retained memory, zero jank (§7 law applies).
 
 **Performance law (mandatory):** budget ≤ 8ms/frame at 120Hz (16ms at 60Hz) on a mid-range device, release build only.
 - Animate ONLY transform/alpha via `graphicsLayer` — never layout properties, never in composition.
@@ -105,6 +112,7 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 - [ ] Pill bottom bar with filled active pill; targets ≥ 48dp; components in every state; inputs labeled
 - [ ] Complete: skeleton / empty / error / success / offline everywhere
 - [ ] Motion: spring table applied, jelly where playful, transform/alpha only, interruptible, reduced-motion fallback
+- [ ] Theme change = Telegram circular reveal from the toggle's tap point (500–650ms, no overshoot); fade only for automatic/secure/reduced-motion cases
 - [ ] Performance & light: release build at full refresh on mid-range AND smooth on 2–3GB-RAM target; adaptive quality; Baseline Profile; small size — **no jank, no hangs**
 - [ ] One icon family, one font family; haptics only on key actions
 - [ ] (fa) Vazirmatn, RTL mirroring, Jalali dates via real library, one digit policy, bidi isolation for codes/URLs
@@ -112,4 +120,4 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 
 ---
 *AmPa Studio — native Android. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
-*v3 — Android only, condensed. The web has its own skill: advanced-modern-web-ui.*
+*v4 — Android only, condensed. The web has its own skill: advanced-modern-web-ui.*
