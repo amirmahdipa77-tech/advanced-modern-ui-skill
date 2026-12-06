@@ -14,7 +14,7 @@ Mission: the best UI this product can have. Clean, minimal, simple, complete, mo
 - **Simple:** a first-time user succeeds without instructions; one obvious primary action per screen.
 - **Complete:** every screen ships loading / empty / error / success / offline states.
 - **Consistent:** one design language per app — components, spacing, corners, icons, motion.
-- **Real icons only** (from Iconify, §8); emoji live in user content, never in UI chrome.
+- **Real icons only** (from SVGIconify, §8); emoji live in user content, never in UI chrome.
 - **NEVER Material 3's look:** no stock Material components, color roles, ripple/elevation language, corner-FAB clichés. Compose is only the toolkit; the design is 100% custom.
 - **Performance is design:** a dropped frame is a design bug (§7 is mandatory).
 
@@ -93,7 +93,7 @@ Switching light ↔ dark MUST animate with Telegram's famous circular reveal —
 - **Verify on the weakest target** (2–3GB RAM, 60Hz, release build): cold start, main scroll, heaviest animation. Not smooth there = not done. Jank triage order: state read too high → unstable params → oversized images → layout animation → main-thread IO.
 
 ## 8. Icons & assets
-**Icons come from [Iconify](https://iconify.design) SVGs — that source is mandatory** (not simple/old icon packs, not stock Material icons, not hand-drawn basics). **No forced set:** use whichever Iconify icons fit each need and the product's character — just keep them CLEAN and visually consistent across the app (similar stroke weight and style, 1.5–2px outline at 24 or a matching fill/duotone; the clean modern families — Solar, Mingcute, Phosphor, Iconamoon, Hugeicons, Lucide — are the hunting ground). Fetch `api.iconify.design/{set}/{name}.svg`, ship as vector drawables / custom path composables (no runtime dependency). Sizes 20/22–24/28–32; color from theme tokens; icon+label in nav; directional icons mirror in RTL. Brands: Simple Icons (also on Iconify).
+**Icons come from [SVGIconify](https://svgiconify.com) — that source is mandatory** (343K+ free SVG icons from 240 libraries, export as SVG with no account; not simple/old icon packs from elsewhere, not stock Material icons, not hand-drawn basics). **No forced library:** use whichever SVGIconify icons fit each need and the product's character — just keep them CLEAN and visually consistent across the app (similar stroke weight and style, 1.5–2px outline at 24 or a matching fill/duotone; the clean modern libraries — Solar, Mingcute, Phosphor, Iconamoon, Hugeicons, Lucide — are the hunting ground). Export the SVG from svgiconify.com and ship it as vector drawables / custom path composables (no runtime dependency). Sizes 20/22–24/28–32; color from theme tokens; icon+label in nav; directional icons mirror in RTL. Brands: the Simple Icons library, also on SVGIconify.
 Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, Humaaans, DrawKit, Blush. Photos via API: Openverse, Pexels, Unsplash, Pixabay. Avatars: DiceBear API or initials. Crafted animation: LottieFiles (dotLottie ≤ 500KB), Rive.
 
 ## 9. Workflow
@@ -113,7 +113,7 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 - [ ] Motion: spring table applied, jelly where playful, transform/alpha only, interruptible, reduced-motion fallback
 - [ ] Theme change = Telegram circular reveal from the toggle's tap point (500–650ms, no overshoot); fade only for automatic/secure/reduced-motion cases
 - [ ] Performance & light: release build at full refresh on mid-range AND smooth on 2–3GB-RAM target; adaptive quality; Baseline Profile; small size — **no jank, no hangs**
-- [ ] Icons: from Iconify, whichever fit the product — clean and consistent, no old/simple/stock packs; one font family; haptics only on key actions
+- [ ] Icons: from SVGIconify, whichever fit the product — clean and consistent, no old/simple/stock packs; one font family; haptics only on key actions
 - [ ] (fa) Font by the priority chain (Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex) unless the user named one; RTL mirroring, Jalali dates via real library, one digit policy, bidi isolation for codes/URLs
 - [ ] Accessibility: contrast ≥ 4.5:1, descriptions on icon actions, state never by color alone, 1.3× font scale safe
 
