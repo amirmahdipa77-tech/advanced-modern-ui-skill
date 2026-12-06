@@ -10,6 +10,7 @@ Mission: the best UI this product can have. Clean, minimal, simple, complete, mo
 
 ## 1. Principles
 - **Best fit wins:** the look follows the product, audience and content — never a template.
+- **Original per product (hard rule):** every product's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over.
 - **Clean & minimal:** nothing on screen without a job; one focus per screen; generous whitespace; calm hierarchy.
 - **Simple:** a first-time user succeeds without instructions; one obvious primary action per screen.
 - **Complete:** every screen ships loading / empty / error / success / offline states.
@@ -18,18 +19,25 @@ Mission: the best UI this product can have. Clean, minimal, simple, complete, mo
 - **NEVER Material 3's look:** no stock Material components, color roles, ripple/elevation language, corner-FAB clichés. Compose is only the toolkit; the design is 100% custom.
 - **Performance is design:** a dropped frame is a design bug (§7 is mandatory).
 
+### Naming — when the product has no name yet
+Inventing the name is part of the job; never ship a placeholder or a generic working title.
+- **Banned — the overused name pool:** Nova, Echo, Lumina, Nexus, Pulse, Orbit, Aura, Zenith, Flux, Vertex, Halo, Lyra — and their translations, respellings and compounds. If it sounds like a generated startup name, it is wrong.
+- **The name must be NEW and EARNED:** derived from THIS product's core action, benefit, object or world — real-word roots, a true metaphor, Persian/English wordplay, an honest compound. It should hint at what the product does or how it feels, and mean something a user can repeat.
+- **Tests before proposing:** 1–2 words · easy to say and spell in the market's language · not a famous existing product in the same space · works as an icon wordmark. Propose the name with one line on why it fits this product exactly.
+
 ## 2. The reference feel (baseline, adaptable)
-Clean neutrals — white / light gray / black / deep charcoal (warm tints allowed, never required). Content in grouped cards on a quiet background; one hero surface may invert (dark on light or light on dark) carrying the key figure in big quiet numbers. Navigation = **floating pill bottom bar**: inset 16–20, full-pill radius, soft shadow, icon+label items, active item a filled pill (dark or accent), optional raised round center button. Thin outline icons. Accents tiny and soft (a dot, a caption, one filled pill) — never a color flood.
+Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero surface may invert (dark on light or light on dark) carrying the key figure in big quiet numbers. Navigation = **floating pill bottom bar**: inset 16–20, full-pill radius, soft shadow, icon+label items, active item a filled pill (dark or accent), optional raised round center button. Thin outline icons. Accents tiny and soft (a dot, a caption, one filled pill) — never a color flood.
 
 ## 3. Colors — free, one method
 No house palette, no forced scheme.
 1. Let the product's world nominate the hue family.
 2. Structure: neutral ramp (bg → surface → raised → border → text-2 → text-1) + ONE primary accent (+ ≤1 support) + semantics (success/warning/danger/info) for meaning only.
-3. **Monochrome option (often the best):** white/black/gray ramp + exactly one accent. Maximum cleanliness. Use whenever the product doesn't need expressive color.
-4. **Expressive option:** content (covers, photos) carries color while chrome stays neutral — or a real 2–3 hue brand palette. Most pixels stay neutral either way.
-5. Build ramps, not random shades (accent needs: solid, soft bg at 8–12% alpha, border tint, on-accent text). Dark theme: higher surfaces lighter. Light: cards whiter/one step deeper.
-6. Contrast law: body ≥ 4.5:1, large text ≥ 3:1, BOTH themes — verified, not eyeballed.
-7. Accent discipline: primary actions, active states, key highlights only.
+3. **Not all monochrome (hard rule):** a fully monochrome UI is NOT a finished design. Chrome may stay near-neutral, but every product carries a deliberate color story — a real accent used meaningfully, plus supporting hues wherever content calls for them. Clean and controlled, never a color flood.
+4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned (see §2); a Claude-cream tint may appear only as a small surface/accent detail, never as the background.
+5. **Approved color pool (pick per product — dozens of clean hues):** bold red · Telegram blue (#2AABEE family) · moss/swamp green · Claude cream (surfaces only) · plus the wider clean pool — teals, cyans, ambers, oranges, pinks, limes, warm grays — always ramped (rule 6) and contrast-checked. The product's world picks from the pool; taste decides, the pool keeps it clean.
+6. Build ramps, not random shades (accent needs: solid, soft bg at 8–12% alpha, border tint, on-accent text). Dark theme: higher surfaces lighter. Light: cards whiter/one step deeper.
+7. Contrast law: body ≥ 4.5:1, large text ≥ 3:1, BOTH themes — verified, not eyeballed.
+8. Accent discipline: primary actions, active states, key highlights only.
 
 Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green `#0E9F6E` · dark mono bg `#0A0A0B`, surface `#161618`, raised `#202023`, border white 8%, text `#F5F5F4`/`#A1A1AA`.
 
@@ -39,6 +47,12 @@ Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill bar (full), sheets (20–24 top), hero (16–20), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language per product — flat+1px borders, OR single soft shadows (`0 4px 16px rgba(0,0,0,.06)`, none in dark), OR tonal steps. Floating elements may always use a soft shadow. Never stack separator types on one edge.
 - **Layout:** one focus column for flows; lists for content, 2-col grids for visual media only; safe areas always; touch targets ≥ 48dp, ≥ 8dp apart; sticky = top bar and/or pill bar only.
+
+### Alignment & sizes — one exact system (hard rule)
+- **Everything aligns:** all elements sit on the 4dp grid and share the screen's alignment lines — one start/end edge per column, card edges flush with each other, text baselines consistent. Nothing floats off-grid; if an edge doesn't line up with something, it's a bug.
+- **Size relationships are a ladder, not guesses:** component heights from one ladder (32/40/48/56/64), icon size paired to its text (icon ≈ 1.3–1.5× the label's cap height; nav icon 24 with 11.5–12 label), avatar/badge/pill sizes scale together, radius grows with the element (small 8 → card 12 → sheet 20–24). The same relationships hold on every screen.
+- **Optical over mathematical:** icons and text optically centered (play triangles, asymmetric glyphs nudged), equal visual weight beats equal pixels.
+- **No clashing extras:** one element, one job — never stack multiple add-ons (badge + dot + ribbon + overlay) competing on the same spot or content fighting decoration. If two extras collide, one is removed. Whitespace separates; overlays are rare and purposeful.
 
 ### Linework — pixel-precise (hard rule)
 - Dividers/borders = **true 1 physical px** hairlines (Compose: a `Hairline` token = `1.dp / density` where precision matters).
@@ -65,7 +79,7 @@ Native **Kotlin + Jetpack Compose** (Java/Views: same design via custom drawable
 - **Sheet:** radius 20–24 top, handle 36×4, scrim black 40%, spring open, swipe-down dismiss. **Dialog:** radius 16–20, padding 20–24, title 17/600, one primary + one ghost action.
 - **Menu:** radius 12, item h 44–48, icon 20 + label 14.5, soft shadow, scale-in .95→1 / 150ms from anchor.
 - **Toast:** bottom above pill bar, inverted surface, radius 10, one line + optional action, 3–4s.
-- **Progress:** bar h 4–6, full radius, accent on surface track; indeterminate = skeleton or a simple custom arc spinner in accent.
+- **Progress:** bar h 4–6, full radius, accent on surface track; indeterminate = skeleton or a clean spinner. **Spinners (hard rule):** take a clean SVG spinner from SVGIconify's spinner libraries (`svg-spinners` / `line-md`), accent-tinted, sized to its context — never the stock OS/Material spinner look.
 - **Skeleton:** exact content silhouettes in surface color, pulse 1200ms; content crossfades in 150–200ms, zero shift.
 - **Empty:** icon 48 (secondary) + one line + one action. **Error:** human words + retry. **Badge:** 11/600 pill, semantic soft bg. **Avatar:** circle, image or initials on accent-soft; 32/40/48/64.
 - **Divider:** hairline, inset per §4 — or spacing instead; prefer spacing.
@@ -104,7 +118,12 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 5. Self-review (§10) against the category's best app. Not proudly beside it = keep polishing.
 
 ## 10. Checklist
-- [ ] Look fits THIS product; palette by the method, contrast verified, both themes designed
+- [ ] Look fits THIS product; palette from the approved pool, contrast verified, both themes designed
+- [ ] Background NOT cream; design NOT all-monochrome (real color story); NO purple anywhere
+- [ ] Alignment & sizes: everything on-grid and flush, size ladder + icon/text ratios consistent, no clashing stacked extras
+- [ ] Original design for THIS product's subject — a signature element of its own, not a recycled generic template
+- [ ] Name (if the product had none): brand-new, meaningful, earned from the product — never from the banned cliché pool (Nova, Echo, …)
+- [ ] Spinners: clean SVGIconify spinner-library picks, accent-tinted — no stock spinner look
 - [ ] Zero Material 3 look; 100% custom system; clean & minimal; one focus per screen
 - [ ] Corners 8–12 normal; big rounding only on pill bar / sheets / hero / avatars / pills
 - [ ] Linework: true 1px hairlines, one weight per role, aligned insets, no double separators, crisp at all densities
