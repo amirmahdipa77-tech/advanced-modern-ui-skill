@@ -1,144 +1,252 @@
 ---
 name: advanced-modern-ui
-description: Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language), then web and mini apps. Load this skill for ANY UI work. The baseline aesthetic is the soft-minimal reference style: warm off-white or deep charcoal surfaces, white grouped cards with restrained 8–12 radius (big rounding only for important pieces like the pill bottom bar and sheets), floating pill bottom navigation, generous whitespace, one quiet accent. No fixed palette beyond that: choose the right colors for THIS product — clean, minimal, simple, awesome.
+description: Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language), then web and mini apps. Load this skill for ANY UI work. Colors are FREE — no fixed palette, no forced scheme: monochrome (white/black/grays) + one accent is one strong option, full color is another; pick what fits THIS product, cleanly. Motion is jelly-smooth spring physics, engineered to never jank or hang. Linework (borders, dividers, strokes) is pixel-precise. Apps are ultra-light and smooth on EVERY device, low-end included. Corners restrained (8–12 normal radius). Floating pill bottom bar, grouped cards, generous whitespace, quiet confidence.
 ---
 
-# Advanced Modern UI — Design Skill
+# Advanced Modern UI — Design Skill (v2)
 
-Your only mission: **produce the best UI this product can have.** You are not locked to any palette, style or trend. Every product gets the look that fits IT — chosen freely, executed cleanly. The constant is quality: **clean, minimal, simple, complete, modern** — the level of Linear, Stripe, Apple, Telegram and the best Play Store apps.
+Your only mission: **produce the best UI this product can have.** No locked palette, no locked style — every product gets the look that fits IT, executed cleanly and completely. The constants are quality: **clean, minimal, simple, complete, modern, and buttery-jelly smooth** — the level of the best apps on the Play Store, Telegram, Linear, Stripe, Apple.
 
-## 1. Principles (freedom with taste)
+---
 
-- **Best fit wins.** Dark or light, bold or quiet, playful or serious — decide from the product, its audience and its content. A music app, a finance tool and a kids' game should NOT look alike.
+## 1. Principles
+
+- **Best fit wins.** Dark or light, monochrome or colorful, quiet or bold — decide from the product, its audience and its content. A banking app, a music player and a game must NOT look alike.
 - **Clean and minimal always.** Whatever the direction: remove everything that doesn't earn its place. One clear focus per screen, generous whitespace, calm hierarchy. Minimal is a quality standard, not a style lock.
-- **Simple to use.** If a first-time user needs instructions, redesign. Familiar patterns, obvious primary action, no mystery icons.
-- **Complete, never half-done.** Every screen ships with its loading, empty, error and success states. Edge cases designed, not discovered.
-- **Consistency inside the product.** One design language per app: same components, spacing rhythm, icon family, motion character everywhere.
-- **Real icons only** (one family per product, §7) — emoji belong in user content, not in UI chrome.
-- **Design both themes** when the product supports it (light + dark), each designed deliberately.
-- **The reference look (the house baseline — "مثل همیشه"):** the soft-minimal style of the reference shots — warm off-white background (`#F4F3EF`-like) OR a deep charcoal hero surface (`#1C1C1E`-like) over a white sheet; pure white cards grouped in calm stacks; a **floating pill bottom bar** (white or dark pill, icon+label items, the active item as a filled dark/accent pill, an optional round center action button); big quiet numbers for key figures; thin outline icons; tiny soft semantic accents (a small colored dot or caption, never a colored flood). Every product starts from this calm baseline and only departs from it when its content clearly demands it.
-- **Corners are restrained — radius 8–12 is the normal range** for cards, buttons, inputs and images. Big rounding is a privilege reserved for a few important places only: the floating pill bottom bar (full pill), bottom sheets, hero surfaces, avatars and pills/chips. Never make everything bubbly; if in doubt, use 8–12.
-- **NEVER Material 3's look.** No stock Material components, no Material color roles pasted everywhere, no FAB-in-corner clichés, no Material ripples-and-elevation language. Android UI here is 100% custom-designed (built with Compose as the toolkit, designed by THIS skill).
+- **Simple to use.** If a first-time user needs instructions, redesign. Familiar patterns, one obvious primary action, no mystery icons.
+- **Complete, never half-done.** Every screen ships with loading, empty, error and success states. Edge cases are designed, not discovered by users.
+- **Consistency inside the product.** One design language per app: same components, spacing rhythm, icon family, corner character and motion character everywhere.
+- **Real icons only** — one family per product (§9). Emoji belong in user content, never in UI chrome.
+- **Both themes designed** when the product supports light + dark — each deliberately, never a blind inversion.
+- **NEVER Material 3's look.** No stock Material components, no Material color-role soup, no corner-FAB clichés, no ripple/elevation language. Android UI here is 100% custom-designed (Compose is only the toolkit).
+- **Performance is part of design.** An animation that drops frames is a design bug. Everything in §7 (motion) and §8 (performance) is mandatory, not optional.
 
-## 2. Choosing colors — the method (no fixed palette)
+## 2. The reference feel (a starting point, not a cage)
 
-There is NO house palette. Build each product's palette with this method:
+The calm baseline the owner loves — use it as the default *feel*, then adapt freely:
 
-1. **Start from the product's world.** Its content, brand, audience and mood pick the hue family (a nature app leans green/earth; a finance app leans deep blue/slate; entertainment can go warmer and bolder).
-2. **Structure:** a neutral family (backgrounds, surfaces, text, borders) + **1 primary accent** + at most 1 supporting accent + semantic colors (success/warning/danger) used only for meaning.
-3. **Keep it clean:** few colors, used with discipline. Most screens should read as neutrals + one accent. Color is seasoning, not the meal.
-4. **Build steps, not random shades:** background → surface → raised surface → border → text-primary → text-secondary. In dark themes, higher surfaces get lighter; in light themes, they get whiter/slightly deeper.
-5. **Check harmony and contrast:** text ≥ 4.5:1 on its background, in both themes. Use Radix Colors / Open Color tonal scales as a starting point, then adjust freely.
-6. **Learn from the references:** the reference style pairs warm neutrals (off-white, warm grays) or deep charcoal with white and ONE quiet accent — a proven clean combination to start from, not a cage.
+- **Surfaces:** clean neutrals — pure white, soft light gray, true black or deep charcoal. (Warm/cream tints are allowed if a product wants them, but they are NOT the default and never required.)
+- **Structure:** content in grouped cards on a quiet background; one hero surface may invert (dark card on light bg, or light card on dark bg) with big quiet numbers for the key figure.
+- **Navigation:** a **floating pill bottom bar** — inset 16–20 from the edges, full-pill radius, soft shadow; icon+label items; the active item is a filled pill (dark or accent); an optional round center action button, slightly raised.
+- **Type:** big, quiet, confident numbers and titles; small calm captions; nothing shouts.
+- **Accents:** tiny and soft — a small dot, a caption, one filled pill — never a flood of color.
+- **Icons:** thin outline style, consistent stroke.
 
-Any hue is allowed. What is NOT allowed: colors fighting each other, accent used on everything, unreadable contrast, a different palette per screen.
+## 3. Colors — total freedom, one method
 
-## 3. Foundations (apply freely, keep the quality)
+There is NO house palette and NO mandatory scheme. Build each product's palette like this:
 
-- **Spacing rhythm:** pick a base unit (4 or 8) and derive all spacing from its multiples. Screen padding typically 16–24. Related things close, unrelated things far — proximity is meaning.
-- **Typography:** one family per product (two max: display + text). Clear scale — one display size, titles, body 15–16, captions — line-height 1.5–1.6 for body. Fonts: Inter for Latin, **Vazirmatn for Persian**, or a character font when the product's personality asks for it (games, kids, editorial).
-- **Corners & depth:** default radius **8–12** for ordinary elements (cards, buttons, inputs, images); large radius only for important pieces (pill bottom bar, sheets, hero surfaces, avatars, chips). Choose one depth language per product (flat+borders, soft shadows, or layered) — then stay consistent.
-- **Grid & layout:** mobile-first; lists for content, grids for visual media; max content width on large screens; safe areas always; touch targets ≥ 48dp on Android.
+1. **Start from the product's world** — content, brand, audience, mood. Let them nominate the hue family.
+2. **Structure every palette the same way:** a neutral ramp (background → surface → raised → border → text-secondary → text-primary) + **one primary accent** + at most one supporting accent + semantic colors (success / warning / danger / info) used ONLY for meaning.
+3. **The monochrome option (strong, often the best):** white / black / full gray ramp + exactly ONE accent color (e.g. one blue, one green, one orange). Maximum cleanliness, zero color fights, timeless. Use it whenever the product doesn't need expressive color — tools, finance, productivity, content readers.
+4. **The expressive option:** when content is colorful (media, kids, games, social), let content carry the color (posters, covers, photos) while the chrome stays neutral — or build a real brand palette with 2–3 harmonized hues. Still disciplined: most pixels stay neutral.
+5. **Build ramps, not random shades:** each color needs its steps (bg tint, soft bg for chips = accent at 8–12% alpha, border, text-on-accent). In dark themes, higher surfaces get lighter; in light themes, cards get whiter or one step deeper.
+6. **Contrast is law:** body text ≥ 4.5:1, large text ≥ 3:1, in BOTH themes. Check with Radix Colors / Open Color scales or any contrast checker before shipping.
+7. **Accent discipline:** the accent marks primary actions, the active state and key highlights — if everything is accent, nothing is.
 
-## 4. ANDROID — the priority platform
+Palette recipes (examples to start from — all adjustable, none mandatory):
+- **Mono + blue:** neutrals `#FFFFFF #F7F7F8 #EDEDEF #17181A #6E7076`, accent `#2563EB`
+- **Mono + green:** same neutrals, accent `#0E9F6E`
+- **Dark mono:** bg `#0A0A0B`, surface `#161618`, raised `#202023`, border `rgba(255,255,255,.08)`, text `#F5F5F4` / `#A1A1AA`, accent = product's pick
+- **Brand expressive:** derive from the product logo — primary hue + one analogous support hue + full neutral ramp
 
-Build **native**: Kotlin + Jetpack Compose as the toolkit — but the design is **fully custom, in the reference soft-minimal style. Material 3's visual language is banned**: do not use stock Material components' look (no Material `NavigationBar`, `Card`, `Button`, `FAB`, `TopAppBar` styling, no Material color-role soup, no elevation/ripple language). Compose primitives (`Box`, `Column`, `Row`, `LazyColumn`, gestures, animation) + your own components only. (Using a bare `MaterialTheme` as a token holder is acceptable plumbing; the pixels must never look like Material.)
+## 4. Foundations in detail
 
-- **Custom theme file first:** the product's colors, typography and shapes defined once as your own design tokens (e.g. `AppColors`, `AppTypography`) — never ad-hoc values inside screens.
-- **The reference layout language:** warm off-white app background; content in white cards of radius **8–12**, grouped with 12–16 gaps; key sections may sit on a deep charcoal hero surface (radius up to ~16–20 — it is an "important place") with white text and big quiet numbers; a **floating pill bottom bar** (16–20 inset from edges, full-pill radius, soft shadow) with icon+label items, the active item filled as a dark/accent pill, and an optional circular center action button slightly raised.
-- **Edge-to-edge:** draw behind system bars (`enableEdgeToEdge`), correct insets with `WindowInsets` / `safeDrawingPadding`; status/nav bar icon contrast checked in both themes.
-- **Navigation:** the custom pill bottom bar (3–5 destinations) for phones; on tablets/foldables, a matching custom rail or widened layout — never a stretched phone UI. Predictive back enabled and respected.
-- **Adaptive layouts:** window size classes (compact/medium/expanded) — list-detail on wide screens, foldable awareness where relevant.
-- **Motion the custom way:** Compose `AnimatedContent` / `AnimatedVisibility`, shared-element transitions (`SharedTransitionLayout`), gentle springs (low stiffness) and 200–350ms fades/slides; exits faster than entrances. Press feedback = subtle scale/tint, not Material ripple.
-- **System surfaces:** adaptive app icon (foreground/background layers + monochrome themed icon), splash screen via the official SplashScreen API in the product's own style, home-screen widgets (Glance) styled to match, app shortcuts for power actions.
-- **Pro details:** correct `contentDescription`s, font scaling without breaking layout, RTL mirroring, haptics on key actions (`HapticFeedbackType`), no jank — animations on transform/alpha, lazy lists keyed.
-- **Performance is UI:** 60/120fps scrolling, skeleton loading in surface colors, image loading with Coil (crossfade, placeholders), never a frozen frame.
+### Spacing
+- Base unit 4; all spacing from `4, 8, 12, 16, 20, 24, 32, 40, 48, 64`.
+- Screen padding: 16 (compact) / 20–24 (large). Card internal padding: 16 (20 for hero cards). Gap between grouped cards: 12–16. Gap between unrelated sections: 24–32. Icon-to-label gap: 6–8. Label-to-field gap: 6–8.
+- Proximity is meaning: things 8 apart are related; things 24+ apart are not. Never let spacing be accidental.
 
-## 5. Components — build them at pro level
+### Typography
+- One family per product (two max: display + text). Latin: Inter (default), or a character font when personality demands. Persian: **Vazirmatn** (§11).
+- Scale (sp): Display 30/700 · H1 24/700 · H2 20/600 · Title 17/600 · Body 15.5–16/400 · Body-sm 14/400 · Caption 13/400–500 · Micro 11.5–12/500. Line-height: body 1.55, titles 1.25, captions 1.4. Letter-spacing: 0 for body, −0.01em for big titles, +0.02em for all-caps micro labels.
+- Numbers for money/stats: tabular figures where the font supports them; big figures get Display or H1 at 600–700, never bold-everything.
 
-For every product, design these once, as a kit, in the product's own language:
-- **Buttons:** primary (one per view), secondary, ghost/text, icon buttons; height 48–52 on mobile; pressed/loading/disabled states all designed.
-- **Inputs:** label above the field, helper/error text below, focus clearly visible, error state semantic.
-- **Cards & lists:** the product's signature content unit — design it first; everything else follows its language.
-- **Sheets & dialogs:** bottom sheet on mobile (drag handle, rounded top), dialog on larger screens; scrim and dismissal behavior standard.
-- **Chips, tabs, segmented controls** for filtering/switching — one pattern per product.
-- **Feedback:** snackbar/toast for transient messages, inline errors where the user must act, success states with motion (Lottie check or spring) for key completions.
-- **States for everything:** loading (skeleton), empty (icon + line + action), error (what happened + retry), offline where relevant.
+### Corners (restrained — hard rule)
+- **Normal radius: 8–12** — cards 12, buttons 10–12, inputs 10–12, images 8–12, small chips 8.
+- **Big rounding is reserved for important pieces only:** floating pill bar (full pill), bottom sheets (20–24 top), hero surfaces (16–20), avatars (full circle), pills/tags (full).
+- Nothing else gets bubbly. One corner character per product, applied consistently (nested corners: inner radius = outer − padding, min 4).
 
-## 6. Motion & animation (any style — with discipline)
+### Depth
+Pick ONE language per product: (a) flat + 1px borders, (b) soft shadows (single layer, `0 4px 16px rgba(0,0,0,.06)` light / none in dark), (c) tonal layering (surface steps, no shadows). Floating elements (pill bar, sheets, menus) may always use a soft shadow. Never stack multiple shadows; never shadow ordinary cards in language (a) or (c).
 
-- Motion explains change; it never decorates. Every animation answers "what changed?"
-- Budget: micro 100–200ms, screen transitions 250–400ms; animate transform/opacity only; respect reduced-motion settings.
-- Pick a motion character per product (snappy / smooth / springy-playful) and keep it everywhere.
-- Tools: **Compose animation APIs** (Android first), Motion/Framer Motion + GSAP + anime.js (web), **Lottie/dotLottie** for crafted moments (success, empty, onboarding), **Rive** for interactive/stateful animation.
-- Free assets: LottieFiles free tier, Rive community, Iconify animated sets (`svg-spinners`, `line-md`).
+### Layout
+- Mobile-first, one focus column for flows; max content width 1120–1200 on web/desktop.
+- Lists for content, 2-col grids for visual media only. Safe areas always. Touch targets ≥ 48×48dp, ≥ 8dp apart.
+- Sticky elements: top bar and/or pill bottom bar only.
+- Headers: screen title left (RTL: right), one trailing action max two. Collapsing large-title headers for content apps.
 
-## 7. Icons — rules + best sources
+### Linework — pixel-precise lines (خط‌کشی دقیق — hard rule)
+Every line in the UI — borders, dividers, strokes, outlines, chart lines — is drawn with intent and lands exactly on the pixel grid. Sloppy lines are the fastest way to look amateur.
 
-One family per product, consistent stroke/fill character, sizes on the spacing rhythm, color inherited from theme. Icon + label for navigation.
+- **Hairlines are true hairlines:** dividers and card borders are **1 physical pixel** (in Compose: `0.5.dp`–`1.dp` chosen so it rasterizes to exactly 1px on the target density — use `DividerDefaults`/a `Hairline` token defined as `1.dp / density` where precision matters; on web: `1px` with `transform: scaleY(.5)`-style retina hairlines only when the design calls for them).
+- **One stroke weight per role, everywhere:** border weight (usually 1px), input outline (1px idle / 1.5–2px focus), icon stroke (1.5–2px at 24px, §9), chart/grid lines (1px, border color at reduced alpha). Never mix 1px and 2px borders on sibling elements.
+- **Alignment:** dividers inset exactly to the text start of their row (e.g. 16 or 68dp when an avatar/icon leads) — the same inset for every row in a list. Borders align to the spacing grid; a line never starts or ends at a random x.
+- **No double lines:** never stack a border AND a shadow AND a tonal step on the same edge — pick one separator language per product (§4 depth) and keep it pure.
+- **Crisp at every density:** lines snap to whole physical pixels (avoid fractional dp offsets that smear into gray blur); test at mdpi and xxxhdpi — a line that looks gray-fuzzy on either is wrong.
+- **Color discipline:** lines use the border token (light: black at 6–8% alpha or the ramp's border step; dark: white at 8–10% alpha). Never pure black lines on white, never random gray hexes per component.
+- **Geometry lines count too:** progress tracks, sliders, chart axes, table rules, dashed connectors — same weights, same token, rounded caps where the product's corner character is soft.
+- **Focus/selected outlines** are the only lines allowed to be accent-colored and thicker (1.5–2px) — that's how users read them as "active".
+
+## 5. ANDROID — the priority platform
+
+Native **Kotlin + Jetpack Compose** as the toolkit, **fully custom design** on top. Material 3's visual language is banned: no stock Material component looks (`NavigationBar`, `Card`, `Button`, `FAB`, `TopAppBar`…), no Material color roles as the design, no ripple/elevation language. Compose primitives (`Box`, `Column`, `Row`, `LazyColumn`, `Canvas`, gestures, animation APIs) + your own components only. A bare theme holder for tokens is fine plumbing — the pixels must never look like Material. (Java/Views projects: same design via custom drawables/styles; every rule here is stack-agnostic.)
+
+- **Custom theme first:** `AppColors` (light+dark objects), `AppTypography`, `AppShapes` as plain Kotlin objects / CompositionLocals — defined once, used everywhere. Zero ad-hoc hex/dp in screens.
+- **Component kit before screens:** build the product's buttons, inputs, cards, chips, pill bar, sheets, dialogs, skeletons as reusable composables with all states (default/pressed/disabled/loading/error) — then screens are assembly, not invention.
+- **Edge-to-edge:** `enableEdgeToEdge()`, insets via `WindowInsets.safeDrawing`, status/nav icon contrast per theme.
+- **Navigation:** custom floating pill bar (3–5 destinations, icon+label, filled-pill active state, optional raised center button) on phones; matching custom rail / list-detail on tablets & foldables (window size classes). Predictive back enabled (`android:enableOnBackInvokedCallback`) and respected.
+- **System surfaces:** adaptive icon (fg/bg layers + monochrome themed variant), splash via SplashScreen API in product style, Glance widgets styled to match, app shortcuts for power actions.
+- **Details:** `contentDescription` on every actionable icon; font scaling to 1.3× without breakage; RTL mirroring; haptics on key actions (confirm on success, light impact on primary taps — never on scroll); scroll behavior smooth with over-scroll tint matched to theme.
+- **Images:** Coil with exact-size requests, crossfade 200ms, surface-color placeholders, memory+disk cache default. Posters/covers get the product's image radius (8–12) and a fixed aspect ratio — no layout shift ever.
+
+## 6. Components — pro spec
+
+- **Primary button:** accent bg, on-accent text, height 50 (48 min), radius 10–12, text 15.5/600, horizontal padding 20. Pressed: scale 0.98 or 6% darker. Loading: spinner replaces label, width unchanged. Disabled: 40% alpha, no shadow.
+- **Secondary button:** surface bg + 1px border, primary text. **Ghost:** text + optional icon, no bg.
+- **Icon buttons:** 40–44dp visual, 48dp touch, icon 22–24.
+- **Inputs:** height 50–54, radius 10–12, bg surface or white, 1px border; label above (13/500, secondary), helper/error below (12.5). Focus: accent border 1.5px. Error: danger border + message; success: subtle check icon. Password visibility toggle; correct keyboard types & autofill hints always.
+- **Cards:** padding 16, radius 12, border or tonal step per depth language. Clickable cards: pressed scale 0.99 + tint. The signature content card is designed FIRST; all other cards inherit its language.
+- **Chips/tags:** height 32–36, radius 8 or pill (if the product chose pills), 13.5/500; selected = accent soft bg + accent text or filled accent.
+- **Tabs/segmented:** segmented control on a surface track, selected segment raised/filled, spring slide between segments (§7).
+- **Bottom sheet:** radius 20–24 top, drag handle (36×4, border color), scrim `rgba(0,0,0,.4)`, spring open (§7), swipe-down dismiss.
+- **Dialogs:** radius 16–20 (important piece), padding 20–24, title 17/600, actions right-aligned (RTL: left), one primary + one ghost.
+- **Menus/popovers:** radius 12, item height 44–48, icon 20 + label 14.5, soft shadow, scale-in from anchor (0.95→1, 150ms).
+- **Toast/snackbar:** bottom, above pill bar, dark surface (or inverted), radius 10, one line + optional action, 3–4s.
+- **Progress:** determinate bars radius full, height 4–6, accent fill on surface track; indeterminate = shimmer skeleton or smooth spinner (never the stock Material one in custom UI — draw a simple arc spinner in accent).
+- **Skeletons:** exact silhouettes of real content in surface color, gentle pulse 1200ms or a slow shimmer; content crossfades in (150–200ms) with zero layout shift.
+- **Empty state:** one icon (48, secondary), one line of text, one action button. **Error state:** what happened in human words + retry button. **Offline:** slim banner or empty-state variant.
+- **Badges:** 11/600, pill, semantic soft bg (color at 10–12% alpha + full-color text).
+- **Avatars:** circle; image, or initials on accent-soft bg; sizes 32/40/48/64.
+- **Dividers:** 1px border color, inset to content start in lists; or spacing instead — prefer spacing.
+
+## 7. Motion — jelly-smooth, spring-first (mandatory system)
+
+Motion character: **jelly** — soft springs with a whisper of overshoot on playful elements, clean critically-damped springs on serious ones. Motion explains change; it never decorates. If an animation can't hold full frame rate, simplify it until it can (§8).
+
+### The spring table (Compose `spring()`)
+| Use | dampingRatio | stiffness | Feel |
+|---|---|---|---|
+| Press feedback (scale) | 0.55 | 900 | instant jelly tap |
+| Segmented / tab indicator slide | 0.72 | 480 | smooth glide, tiny settle |
+| Bottom sheet open | 0.78 | 380 | soft landing |
+| Sheet/dialog dismiss | no spring — tween 180ms out | — | exits are fast |
+| Card/list item entrance | 0.85 | 350 | calm rise |
+| Toggle/switch | 0.62 | 700 | playful snap |
+| Drag-release snap-back | 0.65 | 500 | rubber, controlled |
+| Hero number count / progress | tween 600–900ms, FastOutSlowIn | — | numbers don't bounce |
+
+Rules: overshoot only where playful (press, toggle, snap-back); never on text, numbers, or page transitions. Page/screen transitions: shared-element where identities match, else fade + 12px slide, 250–320ms. List entrances: stagger 24ms/item, max 8 items, `animateItem` / item placement springs on reorder. Pull states, swipe-to-dismiss and draggable elements follow the finger 1:1 and release into the snap-back spring.
+
+### Web / other stacks
+Same numbers: springs via Motion/Framer Motion (`type:"spring", stiffness, damping` ≈ table), GSAP `elastic.out` only for playful accents at low amplitude; Lottie for crafted moments (success check, empty state, onboarding) at ≤ 500KB JSON, dotLottie preferred; Rive for stateful interactive animation.
+
+### Motion hygiene
+- Animate ONLY transform (scale/translate/rotation) and alpha — GPU-cheap. NEVER animate layout dimensions, padding, or text size in a loop.
+- Every animation cancellable and interruptible (springs are, by nature).
+- Respect reduced-motion: replace springs/slides with 120ms fades.
+- Haptics sync with motion landings on key actions only.
+
+## 8. Performance — NEVER jank, NEVER hang (mandatory engineering)
+
+The UI must hold the display's full rate (60/90/120Hz) during scroll, animation and transitions. Budget: **≤ 8ms of work per frame** at 120Hz (16ms at 60Hz) on a mid-range device.
+
+### Compose performance law
+- **Recomposition discipline:** stable parameters (immutable data classes, `@Immutable` where apt); never pass lambdas that capture changing state into heavy children — pass values or method references; `remember` every computed object; `derivedStateOf` for values derived from scroll/state that change often.
+- **Defer state reads:** read scroll/offset state as late as possible — in `graphicsLayer { }`, `offset { IntOffset(...) }` lambdas and draw scopes, NOT in composition. Animating via `Modifier.graphicsLayer` (translation/scale/alpha) never triggers recomposition or relayout.
+- **Lists:** `LazyColumn/LazyRow` with stable `key`s and `contentType`; items lightweight; images pre-sized; no heavy work inside item composables; `animateItem` for placement changes.
+- **No work on the main thread:** decoding, JSON, DB, network off-main (Dispatchers.IO/Default); UI thread only draws. Long lists prefetch via Coil and pagination.
+- **Draw efficiency:** `Canvas`/`drawBehind` for custom graphics instead of nested boxes; clip with `graphicsLayer`/shapes, avoid `shadow` on huge areas (shadows are expensive — the pill bar's soft shadow is the budget exception, keep blur radius modest).
+- **Release builds are the truth:** test performance ONLY in release + R8/minify; use Baseline Profiles (generate and ship) for startup and key journeys; Macrobenchmark for scroll/animation verification on real journeys.
+- **Startup:** cold start budget < 1.5s to first meaningful frame on mid-range hardware: lazy-init SDKs, no blocking work in `Application.onCreate`, splash exits on first frame readiness.
+- **Memory:** bitmaps sized to their display box (Coil `size()`), no full-res decodes for thumbnails; watch for leaks in long sessions.
+- **Web (when applicable):** same law — transform/opacity only, `content-visibility`, virtualized lists, images sized + lazy, JS bundles code-split; INP < 200ms, CLS = 0.
+
+### Lightweight & smooth on EVERY device (hard rule)
+The app must feel premium on a flagship AND on a 2–3GB-RAM budget phone. Design and budget for the weakest device, then let strong devices enjoy the headroom.
+
+- **Size discipline:** vectors over rasters everywhere; WebP/AVIF for photos, sized to display; fonts subset to the weights actually used (max 3–4); no heavy libraries for one small feature; R8 + resource shrinking ON; app bundles (AAB) with density/language splits. Target: the download should feel instant on a slow connection — every MB must justify itself.
+- **Adaptive quality:** detect the device's tier (refresh rate, RAM, GPU class via `ActivityManager`/display mode) and scale the expensive garnish: full springs + soft shadows + blur on strong devices; simpler fades, no blur, reduced shadow on weak ones. The LAYOUT and design never change — only the cost of the decoration.
+- **Overdraw ≤ 2×** on content screens: no stacked opaque backgrounds (window bg + screen bg + card bg all painting the same pixels); backgrounds transparent where the parent already paints.
+- **Blur is a luxury, not a tool:** real-time blur (RenderEffect) only on small, static-ish areas and only on capable devices; everywhere else fake it with pre-tinted surfaces.
+- **Battery & thermals:** no perpetual animations off-screen (pause when not visible / when app backgrounded); OLED-friendly dark theme (true-black backgrounds where the design allows); animations stop at rest — a spring that never sleeps is a bug.
+- **Network frugality:** cache aggressively (images, API responses with TTLs), paginate, compress payloads (gzip), prefetch only what's likely next; the app stays usable on 3G and offline for already-seen content.
+- **Memory ceiling:** keep the steady-state footprint lean — image caches capped, no leaked contexts/composables, large data streamed/paged from DB (Room/Paging) instead of held in RAM.
+- **Verify on the weakest target:** the release build is tested on a low-end profile (2–3GB RAM, 60Hz, slower CPU — a real device or a throttled emulator) for the main journeys: cold start, main scroll, heaviest animation. If it isn't smooth THERE, it isn't done.
+
+### Jank triage (when something stutters)
+1. Reproduce in release build on a real mid-range device (never trust the emulator or debug build).
+2. Find the frame drops (Android Studio Profiler / Perfetto / Macrobenchmark frame timing).
+3. Usual suspects in order: state read too high in the tree → move it down/defer it; unstable params recomposing the world → stabilize; image too big → size it; layout animation → graphicsLayer; main-thread IO → move it off.
+4. Re-measure. "Feels smooth" is not a measurement.
+
+## 9. Icons — rules + best sources
+
+One family per product; consistent stroke (1.5–2px outline at 24px) or consistent fill — never mixed. Sizes: 20 inline, 22–24 toolbars/nav, 28–32 feature spots. Color always inherited from theme tokens. Icon + label in navigation. Directional icons mirror in RTL.
 
 | Site | What |
 |---|---|
 | [Iconify](https://iconify.design) | 200k+ icons, all families below, one API/CDN: `api.iconify.design/{set}/{name}.svg` |
-| [Material Symbols](https://fonts.google.com/icons) | Google's icon set — variable weight/fill (icons only; the Material DESIGN language is not used) |
-| [Lucide](https://lucide.dev) | clean modern default for web |
-| [Phosphor](https://phosphoricons.com) | six weights, very flexible |
+| [Lucide](https://lucide.dev) | clean modern default (web + converted vectors for Android) |
+| [Phosphor](https://phosphoricons.com) | six weights — thin to fill, very flexible |
 | [Heroicons](https://heroicons.com) | clean outline/solid pairs |
 | [Tabler Icons](https://tabler.io/icons) | 5,000+ crisp stroke icons, MIT |
+| [Material Symbols](https://fonts.google.com/icons) | Google's icon set — use as ICONS only (the Material design language itself is banned) |
 | [Simple Icons](https://simpleicons.org) | brand logos as SVG |
 | [Remix Icon](https://remixicon.com) | systematic, great for dashboards |
 | [SVG Repo](https://www.svgrepo.com) | huge mixed library — check license per icon |
 | [Font Awesome Free](https://fontawesome.com) | classic, widely recognized |
 
-Android note: use vector drawables / clean SVG-based custom icon composables with the theme's tint — never hardcoded bitmap colors, never stock Material icon buttons.
+Android: ship icons as vector drawables or a tiny custom `Icon` composable drawing from path data, tinted by theme. Animated icon sets when motion is needed: Iconify `svg-spinners`, `line-md`.
 
-## 8. Illustrations, images & assets
+## 10. Illustrations, images & assets
 
-- Illustrations: [unDraw](https://undraw.co) (recolorable), [Storyset](https://storyset.com), [Open Peeps](https://www.openpeeps.com), [Humaaans](https://www.humaaans.com), [DrawKit](https://www.drawkit.com), [Blush](https://blush.design) — one style per product, recolored to the product palette.
-- Photos: [Openverse](https://openverse.org) (CC), Pexels / Unsplash / Pixabay via API.
-- Avatars: DiceBear API (`api.dicebear.com/9.x/{style}/svg?seed=…`) or initials in theme colors.
-- Android assets: generate densities via Android Studio vector assets; splash and adaptive icon from the brand mark, tested in circle/squircle masks.
+- Illustrations (one style per product, recolored to the product palette): [unDraw](https://undraw.co), [Storyset](https://storyset.com), [Open Peeps](https://www.openpeeps.com), [Humaaans](https://www.humaaans.com), [DrawKit](https://www.drawkit.com), [Blush](https://blush.design).
+- Photos via API (licenses stay clean): [Openverse](https://openverse.org) (CC), Pexels / Unsplash / Pixabay.
+- Avatars: DiceBear API (`api.dicebear.com/9.x/{style}/svg?seed=…`) or initials per §6.
+- Crafted animation assets: LottieFiles (free tier), Rive community files.
+- Placeholders during development only (picsum.photos, placehold.co) — never shipped.
 
-## 9. Tools & references
+## 11. Persian / RTL
 
-- **Design:** Figma (standard), [Penpot](https://penpot.app) (free, open-source).
-- **Color:** [Radix Colors](https://www.radix-ui.com/colors), [Open Color](https://yeun.github.io/open-color), [Realtime Colors](https://realtimecolors.com).
-- **Type:** [type-scale.com](https://type-scale.com), [Utopia](https://utopia.fyi).
-- **Study the best:** [Mobbin](https://mobbin.com) (real app flows), the reference style in §1, Apple HIG, Telegram's apps, top apps in the product's own category on the Play Store. Study principles — never copy screens.
-- **Build systems:** Jetpack Compose + a fully custom design system (Android — never Material 3's look), shadcn/ui + Radix + Tailwind (web), NativeWind (React Native) — one per product.
+- Full RTL: layout mirrors; directional icons (back, send, arrows) mirror, symmetric ones don't. Compose: `LocalLayoutDirection = LayoutDirection.Rtl`; web: `dir="rtl"`.
+- Font: **Vazirmatn** (400/500/700 usually enough). Latin words/numbers inside Persian text keep the same font for a unified look.
+- Digits: pick ONE policy per product (Persian digits for fa content; Latin for codes, prices in technical contexts) and apply it everywhere.
+- Dates: Jalali (شمسی) via a real Jalali library — never hand-rolled conversion.
+- Persian text runs ~15% longer than English: flexible containers, no fixed-width text boxes, test longest realistic strings.
+- Bidi isolation (`dir="auto"`, unicode isolates) for usernames, URLs, codes inside Persian sentences.
 
-## 10. Persian / RTL
+## 12. Accessibility minimums
 
-- Full RTL mirroring (directional icons mirror, symmetric ones don't), `dir="rtl"` / `LocalLayoutDirection`.
-- **Vazirmatn** font; consistent digit policy per product; Jalali dates with a real Jalali library.
-- Text expansion ~15% vs English — flexible containers, no fixed-width text boxes.
-- Bidi isolation for usernames, URLs and codes inside Persian text.
+Contrast ≥ 4.5:1 body / ≥ 3:1 large text, both themes • touch targets ≥ 48dp with ≥ 8dp separation • visible pressed/focus states • contentDescription / aria-label on every icon-only action • state never by color alone • survives 1.3× font scale • reduced-motion respected (§7).
 
-## 11. Accessibility minimums
-
-Contrast ≥ 4.5:1 (body) in both themes • touch targets ≥ 48dp • visible focus/pressed states • labels/contentDescriptions on all interactive elements • state never conveyed by color alone • layout survives 1.3× font scaling.
-
-## 12. Workflow
+## 13. Workflow
 
 1. **Understand the product** — audience, content, the one primary action per screen, the feeling it should give.
-2. **Choose the direction freely** — palette by the §2 method, corner/depth/icon/motion character. Write them down as this product's mini design system BEFORE building screens.
-3. **Android first** when the product is an app: theme file (colors/type/shapes) → core components → screens → adaptive layouts → widgets/icon/splash.
-4. **Design the signature content unit first** (the card/row the app lives on); derive the rest from it.
-5. **States, dark theme, RTL pass, motion pass** — in that order, before calling it done.
-6. **Self-review (§13).** Compare against the best app in the category. If it wouldn't sit proudly next to it, keep polishing.
+2. **Choose the direction freely** — palette by §3 (monochrome+accent is a first-class option), corner character (§4), depth language, icon family, motion character (§7). Write them down as the product's mini design system BEFORE screens.
+3. **Android first:** theme tokens → component kit (§6, all states) → signature content card → screens → adaptive layouts → icon/splash/widgets.
+4. **States pass:** loading skeletons, empty, error, offline, success — for every screen.
+5. **Motion pass:** apply the spring table; verify each animation at full frame rate on a mid-range device (release build).
+6. **Performance pass (§8)** and dark-theme + RTL passes.
+7. **Self-review (§14).** Compare with the best app in the category; if ours wouldn't sit proudly beside it, keep polishing.
 
-## 13. Pre-delivery checklist
+## 14. Pre-delivery checklist
 
-- [ ] The look fits THIS product — not a template, not another app's clothes
-- [ ] Palette built by the method: neutrals + disciplined accent(s), contrast passing, both themes designed
-- [ ] Clean and minimal: nothing on screen without a job; one focus per screen
-- [ ] Simple: a new user succeeds without instructions
-- [ ] Complete: loading / empty / error / success / offline states all designed
-- [ ] One icon family, one font family, one motion character — everywhere
-- [ ] Android: fully custom design (zero Material 3 look), custom theme tokens, edge-to-edge, floating pill bottom bar, adaptive icon + splash, predictive back, no jank
-- [ ] Spacing rhythm consistent; touch targets ≥ 48dp
-- [ ] (fa) Vazirmatn, RTL, Jalali, digit policy
-- [ ] Final test: open the best competitor — does ours look at home beside it?
+- [ ] The look fits THIS product — palette chosen by the method, disciplined, contrast passing, both themes designed
+- [ ] Zero Material 3 look anywhere; 100% custom design system
+- [ ] Clean & minimal: nothing on screen without a job; one focus per screen; spacing rhythm consistent
+- [ ] Corners: 8–12 normal; big rounding ONLY on pill bar / sheets / hero / avatars / pills
+- [ ] Floating pill bottom bar (if bottom nav) with filled active pill; touch targets ≥ 48dp
+- [ ] Components: every state designed (pressed/disabled/loading/error); inputs labeled; signature card first
+- [ ] Complete: loading (skeleton) / empty / error / success / offline for every screen
+- [ ] Motion: spring table applied, jelly where playful, transform/alpha only, interruptible, reduced-motion fallback
+- [ ] Linework: hairlines are true 1px, one stroke weight per role, dividers inset-aligned, no border+shadow doubles, crisp at mdpi and xxxhdpi
+- [ ] Performance: release-build scroll + animation at full refresh rate on a mid-range device; deferred state reads; stable keys; sized images; Baseline Profile shipped — **no jank, no hangs, no exceptions**
+- [ ] Lightweight & universal: small install size (vectors, subset fonts, R8/shrinking), adaptive quality per device tier, overdraw ≤ 2×, smooth on the weakest target device (2–3GB RAM) — verified, not assumed
+- [ ] One icon family; one font family; haptics only on key actions
+- [ ] (fa) Vazirmatn, RTL mirroring, Jalali, digit policy
+- [ ] Final test: open the best competitor — does ours belong next to it?
 
 ---
-*AmPa Studio — the best UI for every product. Clean. Minimal. Simple. Awesome.*
+*AmPa Studio — the best UI for every product. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
+*v2 — unrestricted colors, monochrome-friendly, spring-motion system, zero-jank engineering.*

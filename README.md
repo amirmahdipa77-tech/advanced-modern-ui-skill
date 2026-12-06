@@ -4,7 +4,7 @@
 > Clean, minimal, simple, complete — a soft-minimal custom design language. **Never Material 3.**
 > By **AmPa Studio**
 
-`SKILL.md` in this repo is a ready-to-use AI skill. Give it to Claude, GPT, Gemini, Cursor, Copilot — any AI that builds your app — and it will design and code your UI in this style: warm off-white or deep-charcoal surfaces, white grouped cards (restrained 8–12 radius), a floating pill bottom bar, thin outline icons, quiet accents, generous whitespace. No fixed color palette: the skill teaches the AI how to pick the right, clean colors for *your* product.
+`SKILL.md` in this repo is a ready-to-use AI skill. Give it to Claude, GPT, Gemini, Cursor, Copilot — any AI that builds your app — and it will design and code your UI in this style: clean neutral surfaces (white / gray / black / charcoal), grouped cards (restrained 8–12 radius), a floating pill bottom bar, thin outline icons, quiet accents, generous whitespace — with **jelly-smooth spring animations engineered to never jank or hang**. Colors are completely free: no fixed palette and no forced scheme — monochrome + one accent is a first-class option, full brand color is another; the skill teaches the AI how to pick the right, clean colors for *your* product.
 
 ## Quick start (30 seconds)
 
@@ -34,7 +34,9 @@ Also usable for web and mini apps — Android is the priority, the language trav
 - A color **method** (not a fixed palette): neutrals + one disciplined accent, contrast rules, light & dark
 - Corner discipline: **8–12 radius normally**, big rounding only for important pieces (pill bar, sheets, hero, avatars)
 - Android-first rules: custom design system in Compose or Views, edge-to-edge, adaptive icon & splash, predictive back, 60/120fps performance
-- Components, motion budgets, states (loading / empty / error / success) — complete, never half-done
+- Components in full spec, states (loading / empty / error / success) — complete, never half-done
+- A **spring-physics motion system** (exact stiffness/damping table) — jelly-smooth, plus a zero-jank performance law for Android: deferred state reads, graphicsLayer animation, stable list keys, sized images, Baseline Profiles
+- **Pixel-precise linework** rules (true 1px hairlines, one stroke weight per role, aligned dividers) and a **lightweight-on-every-device** standard: small install size, adaptive quality per device tier, verified smooth even on 2–3GB-RAM phones
 - Icon sources (Iconify, Lucide, Phosphor, Tabler…), animation tools (Lottie, Rive, Compose animation), illustration & asset sites
 - Persian / RTL rules (Vazirmatn, Jalali dates, mirroring)
 - Accessibility minimums + a pre-delivery checklist the AI must pass before calling UI "done"
