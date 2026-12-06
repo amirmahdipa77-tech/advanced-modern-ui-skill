@@ -6,14 +6,14 @@
 
 | Skill | For | File |
 |---|---|---|
-| **Advanced Modern UI** | Native Android apps (Kotlin/Compose, Java/Views) — custom design, **never Material 3** | [`SKILL.md`](SKILL.md) |
+| **Advanced Modern UI** | Native Android apps (Kotlin/Compose, Java/Views) — custom design, **never Material 3** | [`android/SKILL.md`](android/SKILL.md) |
 | **Advanced Modern Web UI** | Websites & web apps — famous clean web animations, hard Core Web Vitals limits | [`web/SKILL.md`](web/SKILL.md) |
 
 The two skills are **separate documents** — each is self-contained and condensed (precise + complete, no fluff). Use only the one for your platform, or both for a product that ships an app and a site in one design language.
 
 ## Quick start (30 seconds, per skill)
 
-1. Download the `SKILL.md` for your platform (Android: root — Web: `web/` folder).
+1. Download the `SKILL.md` for your platform (Android: `android/` folder — Web: `web/` folder).
 2. Drop it into your project, or paste it into your AI chat / agent skills folder.
 3. Ask for UI normally — the skill does the rest.
 
