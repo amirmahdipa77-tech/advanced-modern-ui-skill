@@ -4,7 +4,7 @@ description: >-
   Design and build the BEST website / web-app UI — clean, minimal, simple, complete, with total creative freedom. Web ONLY, fully self-contained (native Android has its own separate skill: advanced-modern-ui). Colors FREE (monochrome + one accent is a first-class option, never mandatory); the web's famous clean animations (View Transitions, scroll-driven, Motion springs, GSAP, Lenis, FLIP) kept jelly-smooth; pixel-precise 1px linework; hard Core Web Vitals targets and strict weight budgets — ultra-fast, ultra-light, smooth on every device.
 ---
 
-# Advanced Modern Web UI — Web Skill (v2, condensed)
+# Advanced Modern Web UI — Web Skill (condensed)
 
 Mission: the best UI this site can have. Clean, minimal, simple, complete, modern — at the level of Linear, Stripe, Vercel, Apple on the web. Precise rules, zero fluff.
 
@@ -14,7 +14,7 @@ Mission: the best UI this site can have. Clean, minimal, simple, complete, moder
 - **Simple:** first-time visitors succeed without thinking; one obvious primary action per view.
 - **Complete:** every view ships loading / empty / error / success states; every form validates kindly.
 - **Consistent:** one design language per site — tokens, components, corners, icons, motion.
-- **Real icons only** (one family, §7); emoji in user content, never in UI chrome.
+- **Real icons only** (from Iconify, §7); emoji in user content, never in UI chrome.
 - **Performance is design:** a slow or janky page is a design bug (§5 is mandatory).
 
 ## 2. The reference feel (baseline, adaptable)
@@ -32,7 +32,7 @@ No house palette, no forced scheme.
 
 ## 4. Foundations
 - **Spacing:** base 4; values from 4/8/12/16/20/24/32/40/48/64/96. Page padding 20 (mobile) → 32+ (desktop); content max-width 1120–1200 (reading 680–760); section gaps 48–96 on landing, 24–32 in apps. Proximity = meaning.
-- **Type:** one family (Inter default; a character font when personality demands; **Vazirmatn** for Persian). Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
+- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — first that fits the feel/weights wins; a user-named font always wins. Latin-only: Inter default; a character font when personality demands. Self-host subset woff2. Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill dock/nav (full), modals/sheets (16–20), hero media (16), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language — flat + 1px borders, OR single soft shadows, OR tonal steps. Floating elements (dock, menus, modals) may always use one soft shadow.
 - **Layout:** CSS Grid/Flex, container queries for components, mobile-first breakpoints (~640 / 900 / 1200). Lists for content, grids for visual media. Sticky = header/dock only.
@@ -88,12 +88,12 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 - **Toast:** bottom (above dock), inverted surface, radius 10, one line + optional action, 3–4s.
 - **Skeleton:** exact silhouettes, surface color, pulse 1200ms or slow shimmer; swap with 150–200ms crossfade, zero shift. **Empty:** icon 48 + line + action. **Error:** human words + retry.
 - **Badge:** 11–12/600 pill, semantic soft bg. **Avatar:** circle, image or initials on accent-soft; 32/40/48/64.
-- **Icons:** one family — [Iconify](https://iconify.design) (200k+, one API) · [Lucide](https://lucide.dev) · [Phosphor](https://phosphoricons.com) · [Heroicons](https://heroicons.com) · [Tabler](https://tabler.io/icons) · [Remix](https://remixicon.com) · [Simple Icons](https://simpleicons.org) (brands). Inline SVG, `currentColor`, sizes 20/24/28–32. Animated sets: Iconify `svg-spinners`, `line-md`.
+- **Icons:** **[Iconify](https://iconify.design) SVGs — that source is mandatory**, never simple/old icon sets or stock packs. **No forced set:** use whichever Iconify icons fit each need and the product — just keep them CLEAN and visually consistent (similar stroke/style across the site; Solar, Mingcute, Phosphor, Iconamoon, Hugeicons, Lucide are the clean modern families to hunt in). Inline SVG or `iconify-icon`, `currentColor`, sizes 20/24/28–32. Brands: Simple Icons (on Iconify). Animated: Iconify `svg-spinners`, `line-md`.
 - **Assets:** illustrations one style recolored (unDraw, Storyset, Open Peeps, Humaaans, DrawKit, Blush); photos via API (Openverse, Pexels, Unsplash, Pixabay); avatars DiceBear API or initials; crafted motion from LottieFiles (dotLottie ≤ 500KB), Rive.
 
 ## 8. RTL / Persian & accessibility
 - RTL via logical properties (`margin-inline-start`, `inset-inline`, `text-align: start`) + `dir="rtl"` — layout mirrors for free; directional icons mirror manually.
-- Vazirmatn; one digit policy per product; Jalali dates via a real library; bidi isolation for usernames/URLs/codes; +15% text expansion — flexible containers.
+- Font per the §4 priority chain; one digit policy per product; Jalali dates via a real library; bidi isolation for usernames/URLs/codes; +15% text expansion — flexible containers.
 - A11y: contrast §3; full keyboard navigation with visible `:focus-visible`; landmarks + one h1 + real buttons/links; aria-labels on icon-only actions; state never by color alone; survives 200% zoom / 1.3× text.
 
 ## 9. Workflow
@@ -112,9 +112,9 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 - [ ] Motion: famous-clean techniques only, jelly springs, transform/opacity, interruptible, reduced-motion path
 - [ ] Dock/nav: ONE pill springing between items with jelly stretch + icon pop — never stiff, linear or instant
 - [ ] Performance measured: LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 on throttled mid-range; budgets respected; lazy + split; **fast and light on every device**
-- [ ] One icon family, one font family; semantic landmarks; full keyboard path
-- [ ] (fa) Vazirmatn, RTL logical properties, Jalali, digit policy
+- [ ] Icons: from Iconify, whichever fit the product — clean and consistent, no old/simple packs; one font family; semantic landmarks; full keyboard path
+- [ ] (fa) Font by the priority chain (Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex) unless the user named one; RTL logical properties, Jalali, digit policy
 
 ---
 *AmPa Studio — the web. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
-*v2 — web only, condensed. Native Android has its own skill: advanced-modern-ui.*
+*Web only, condensed. Native Android has its own skill: advanced-modern-ui.*
