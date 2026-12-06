@@ -4,7 +4,7 @@ description: >-
   Design and build the BEST native Android UI — Kotlin / Jetpack Compose (or Java/Views) with a fully CUSTOM design system. Never Material 3's look, ever. Clean, minimal, simple, complete; colors FREE (monochrome + one accent is a first-class option, never mandatory); jelly-smooth spring motion; pixel-precise linework; ultra-light and smooth on EVERY device. Android ONLY — the web has its own separate skill (advanced-modern-web-ui).
 ---
 
-# Advanced Modern UI — Native Android Skill (v4, condensed)
+# Advanced Modern UI — Native Android Skill (v5, condensed)
 
 Mission: the best UI this product can have. Clean, minimal, simple, complete, modern — executed natively, at the level of the best apps on the Play Store. Every rule below is precise; nothing here is decoration.
 
@@ -35,7 +35,7 @@ Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green
 
 ## 4. Foundations
 - **Spacing:** base 4; values only from 4/8/12/16/20/24/32/40/48/64. Screen padding 16 (20–24 large). Card padding 16 (hero 20). Grouped-card gap 12–16; section gap 24–32. Proximity = meaning.
-- **Type:** one family (Inter for Latin, **Vazirmatn** for Persian — RTL rules in the checklist). Scale (sp): Display 30/700 · H1 24/700 · H2 20/600 · Title 17/600 · Body 15.5–16/400 (lh 1.55) · Caption 13 · Micro 11.5–12/500. Tabular figures for money/stats.
+- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — take the first that fits the product's feel/weights; if the user names a font, theirs wins. Latin-only products: Inter default. Self-host subset woff2 in assets (≤ 4 weights). Scale (sp): Display 30/700 · H1 24/700 · H2 20/600 · Title 17/600 · Body 15.5–16/400 (lh 1.55) · Caption 13 · Micro 11.5–12/500. Tabular figures for money/stats.
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill bar (full), sheets (20–24 top), hero (16–20), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language per product — flat+1px borders, OR single soft shadows (`0 4px 16px rgba(0,0,0,.06)`, none in dark), OR tonal steps. Floating elements may always use a soft shadow. Never stack separator types on one edge.
 - **Layout:** one focus column for flows; lists for content, 2-col grids for visual media only; safe areas always; touch targets ≥ 48dp, ≥ 8dp apart; sticky = top bar and/or pill bar only.
@@ -93,8 +93,7 @@ Switching light ↔ dark MUST animate with Telegram's famous circular reveal —
 - **Verify on the weakest target** (2–3GB RAM, 60Hz, release build): cold start, main scroll, heaviest animation. Not smooth there = not done. Jank triage order: state read too high → unstable params → oversized images → layout animation → main-thread IO.
 
 ## 8. Icons & assets
-One family per product, one stroke character (1.5–2px outline at 24) or consistent fill; sizes 20/22–24/28–32; color from theme tokens; icon+label in nav; directional icons mirror in RTL. Ship as vector drawables / custom path composables.
-Sources: [Iconify](https://iconify.design) (200k+, `api.iconify.design/{set}/{name}.svg`) · [Lucide](https://lucide.dev) · [Phosphor](https://phosphoricons.com) · [Heroicons](https://heroicons.com) · [Tabler](https://tabler.io/icons) · [Remix](https://remixicon.com) · [Simple Icons](https://simpleicons.org) (brands) · [SVG Repo](https://www.svgrepo.com) (check license). Material Symbols = icons only, never the design language.
+**Icons come from [Iconify](https://iconify.design) SVGs — mandatory.** Not simple/old icon sets, not stock Material icons, not hand-drawn basics. Pick ONE clean modern Iconify set per product, in this preference order: **Solar** (default — line/bold-duotone matches the reference feel) → Mingcute → Phosphor → Iconamoon → Hugeicons → Lucide. Fetch `api.iconify.design/{set}/{name}.svg`, ship as vector drawables / custom path composables (no runtime dependency). One set, one stroke character (1.5–2px outline at 24) or consistent fill/duotone; sizes 20/22–24/28–32; color from theme tokens; icon+label in nav; directional icons mirror in RTL. Brands: Simple Icons (also on Iconify).
 Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, Humaaans, DrawKit, Blush. Photos via API: Openverse, Pexels, Unsplash, Pixabay. Avatars: DiceBear API or initials. Crafted animation: LottieFiles (dotLottie ≤ 500KB), Rive.
 
 ## 9. Workflow
@@ -114,10 +113,10 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 - [ ] Motion: spring table applied, jelly where playful, transform/alpha only, interruptible, reduced-motion fallback
 - [ ] Theme change = Telegram circular reveal from the toggle's tap point (500–650ms, no overshoot); fade only for automatic/secure/reduced-motion cases
 - [ ] Performance & light: release build at full refresh on mid-range AND smooth on 2–3GB-RAM target; adaptive quality; Baseline Profile; small size — **no jank, no hangs**
-- [ ] One icon family, one font family; haptics only on key actions
-- [ ] (fa) Vazirmatn, RTL mirroring, Jalali dates via real library, one digit policy, bidi isolation for codes/URLs
+- [ ] Icons: one clean Iconify set (Solar first choice) — no old/simple/stock sets; one font family; haptics only on key actions
+- [ ] (fa) Font by the priority chain (Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex) unless the user named one; RTL mirroring, Jalali dates via real library, one digit policy, bidi isolation for codes/URLs
 - [ ] Accessibility: contrast ≥ 4.5:1, descriptions on icon actions, state never by color alone, 1.3× font scale safe
 
 ---
 *AmPa Studio — native Android. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
-*v4 — Android only, condensed. The web has its own skill: advanced-modern-web-ui.*
+*v5 — Android only, condensed. The web has its own skill: advanced-modern-web-ui.*
