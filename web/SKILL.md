@@ -10,13 +10,20 @@ Mission: the best UI this site can have. Clean, minimal, simple, complete, moder
 
 ## 1. Principles
 - **Best fit wins:** the look follows the product, audience, content — never a template.
-- **Original per product (hard rule):** every site's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over.
+- **Original per product (hard rule):** every site's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over. This applies EVERYWHERE — every page, section and component; no recycled corner anywhere in the product.
 - **Clean & minimal:** nothing on screen without a job; one focus per view; generous whitespace; calm hierarchy.
 - **Simple:** first-time visitors succeed without thinking; one obvious primary action per view.
 - **Complete:** every view ships loading / empty / error / success states; every form validates kindly.
 - **Consistent:** one design language per site — tokens, components, corners, icons, motion.
 - **Real icons only** (from SVGIconify, §7); emoji in user content, never in UI chrome.
 - **Performance is design:** a slow or janky page is a design bug (§5 is mandatory).
+
+### World-standard additions (always on)
+- **100ms acknowledgement:** every tap/click shows feedback within 100ms; online actions are optimistic (apply instantly, roll back honestly on failure) — waiting is designed, never dead air.
+- **Thumb-zone ergonomics:** primary actions live in the natural thumb arc (bottom third on phones); nothing critical hides in far corners.
+- **Gesture & safe-area respect:** no actions under gesture bars, notches or system edges; app gestures never fight system gestures.
+- **Microcopy standard:** buttons say exactly what happens (verb + object); errors speak human and name the fix; empty states teach the first action. No lorem ipsum, no raw error codes as UI.
+- **Accessibility is law, not polish:** WCAG AA contrast (body 4.5:1 · large/UI 3:1), nothing communicated by color alone, focus order follows reading order, fully usable at large text sizes.
 
 ### Naming — when the product has no name yet
 Inventing the name is part of the job; never ship a placeholder or a generic working title.
@@ -31,14 +38,14 @@ Inventing the name is part of the job; never ship a placeholder or a generic wor
 - Never ship a default framework favicon, a stock glyph, or a letter-in-a-box placeholder as the final icon.
 
 ## 2. The reference feel (baseline, adaptable)
-Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero may invert (dark on light or light on dark) with the key message/figure big and quiet. Navigation: slim sticky header (solid surface + hairline) or a **floating pill dock** for app-like products (full-pill radius, soft shadow, filled active pill). Thin outline icons. Accents tiny and soft — never a color flood.
+Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero may invert (dark on light or light on dark) with the key message/figure big and quiet. Navigation: slim sticky header (solid surface + hairline); bottom navigation is a **docked bar** by default — floating **glass** only for online/social web apps (§6). Thin outline icons. Accents tiny and soft — never a color flood.
 
 ## 3. Colors — free, one method
 No house palette, no forced scheme.
 1. The product's world nominates the hue family.
 2. Structure: neutral ramp (bg → surface → raised → border → text-2 → text-1) + ONE primary accent (+ ≤1 support) + semantics for meaning only.
 3. **Not all monochrome (hard rule):** a fully monochrome site is NOT a finished design, and monochrome is never the style — it is only the stage. Neutrals hold the chrome; COLOR does the talking: a real accent used meaningfully, plus supporting hues wherever content calls for them, present on every page — not sprinkled on one. Clean and controlled, never a color flood.
-4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned; a Claude-cream tint may appear only as a small surface/accent detail, never as the page background.
+4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned; a Claude-cream tint may appear only as a small surface/accent detail, never as the page background. **Neon / eye-burning colors** — banned everywhere, accents included; color is clean and clear (rule 10), never fluorescent.
 5. **Approved color pool (pick per product — dozens of clean hues):** bold red · Telegram blue (#2AABEE family) · moss/swamp green · Claude cream (surfaces only) · plus the wider clean pool — teals, cyans, ambers, oranges, pinks, limes, warm grays — always ramped (rule 6) and contrast-checked. The product's world picks from the pool; taste decides, the pool keeps it clean.
 6. Ramps, not random shades: accent needs solid / soft (8–12% tint) / border / on-accent steps. Dark theme designed, not inverted: higher surfaces lighter.
 7. Contrast law: body ≥ 4.5:1, large ≥ 3:1, both themes, verified (Radix Colors / Open Color scales help).
@@ -48,8 +55,9 @@ No house palette, no forced scheme.
 
 ## 4. Foundations
 - **Spacing:** base 4; values from 4/8/12/16/20/24/32/40/48/64/96. Page padding 20 (mobile) → 32+ (desktop); content max-width 1120–1200 (reading 680–760); section gaps 48–96 on landing, 24–32 in apps. Proximity = meaning.
+- **Size calibration (hard rule):** content and components run **2% smaller than ordinary, standard sites — everything × 0.98**: component heights, type sizes, paddings, icon sizes, radii. Nothing oversized or chunky anywhere; the tightening is uniform, so the size ladder and its relationships (§4 alignment) stay exact — the UI simply reads finer and more refined than stock. Exception: click/tap targets keep their accessible minimum (≥ 44px) via invisible padding — visual size shrinks, target size doesn't.
 - **Density discipline (hard rule):** spacing separates — it never empties. Page padding stays **20** on mobile / 32 on desktop; cards and sections stretch to the container lines, never narrower with hollow margins at the sides; gaps come only from the §4 scale and are never inflated to "fill" a page. A page that looks half-empty with content floating in the middle is a bug: compose the full width, balance the density, let content own the space.
-- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — first that fits the feel/weights wins; a user-named font always wins. Latin-only: Inter default; a character font when personality demands. Self-host subset woff2. Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
+- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — first that fits the feel/weights wins; a user-named font always wins. **The font must suit THIS product** — clean rendering, the right weights for its character; a beautiful font on the wrong product is a wrong font. Latin-only: Inter default; a character font when personality demands. Self-host subset woff2. Fluid scale with `clamp()`: Display 40–56/700 · H1 32–40/700 · H2 24–28/600 · Title 18–20/600 · Body 16/400 (lh 1.6) · Caption 13.5 · Micro 12/500. Letter-spacing −0.02em on display, 0 on body.
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill dock/nav (full), modals/sheets (16–20), hero media (16), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language — flat + 1px borders, OR single soft shadows, OR tonal steps. Floating elements (dock, menus, modals) may always use one soft shadow.
 - **Layout:** CSS Grid/Flex, container queries for components, mobile-first breakpoints (~640 / 900 / 1200). Lists for content, grids for visual media. Sticky = header/dock only.
@@ -93,8 +101,9 @@ Character: **jelly** — spring physics with a whisper of overshoot on playful e
 
 Banned: scroll-jacking in apps, autoplay carousels, cursor trails, blocking preloaders, parallax on width/height/top, animating layout properties.
 
-### Bottom dock / nav — jelly law (hard rule, never stiff)
-The dock's motion is the product's signature — a dry or linear dock is a failed dock.
+### Bottom dock / nav — form law + jelly law (hard rules)
+**Form:** DEFAULT = **docked bottom bar** for app-like products — full-width, solid surface, hairline top border, clean and quiet, never floating. **Floating is the exception — online/social web apps only** (chat, feeds, communities): then the dock MUST be **glass** — `backdrop-filter` blur + translucent surface + 1px light border, ALWAYS readable over any content (never melts into the page or vanishes over busy backgrounds), blur cost contained to the dock's area only. A center action, if the product truly needs one, sits INSIDE the bar flush with the items — never a protruding blob that breaks the bar; most products have none.
+**Motion:** the dock's motion is the product's signature — a dry or linear dock is a failed dock.
 - **One sliding pill:** the active indicator is a SINGLE element that springs between items (Motion `layoutId` / FLIP / hand-rolled transform) — never per-item fades or instant swaps. Spring: indicator slide .72/480 (Motion spring or equivalent); pure-CSS fallback = `cubic-bezier(.22,1.4,.36,1)` 320ms on `transform` only.
 - **Jelly travel:** mid-flight the pill stretches slightly along the travel direction (`scaleX` 1.06–1.12, or width-overshoot via the spring) and settles with a whisper of overshoot; the arriving icon pops 1 → 1.18 → 1 on the same spring with a 1–2px y-bounce; labels crossfade/slide 6px, never blink.
 - **Press:** item scales .92 on the press spring (.55/900) and springs back — the pill follows the press, it doesn't wait for the route change.
@@ -105,7 +114,7 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 - **Primary button:** accent bg, h 48–52, radius 10–12, 15.5/600, padding-x 22; hover = 5% darker/lighter; active = scale .98; one per view. **Secondary:** surface + 1px border. **Ghost:** text only. **Icon button:** 40–44 box, icon 22–24.
 - **Input:** h 50–54, radius 10–12, label above (13/500), helper/error below (12.5); focus = accent border + soft ring; error = danger border + message; correct `type`/`autocomplete` always.
 - **Card:** padding 16–20, radius 12, separator per depth language; hover (if clickable) = border-accent tint or translateY(−2px) + soft shadow, 150ms. Design the signature card first.
-- **Header/nav:** h 56–64, solid surface + hairline bottom, or floating pill dock (radius full, soft shadow, filled active pill, **jelly motion per §6 dock law — mandatory**). Mobile nav = sheet/menu, never a cramped row.
+- **Header/nav:** h 56–64, solid surface + hairline bottom; bottom navigation follows the §6 form law — docked by default, floating **glass** only for online/social apps, jelly motion mandatory. Mobile nav = sheet/menu, never a cramped row.
 - **Modal:** radius 16–20, padding 24, scrim black 40%, scale-in .96→1 + fade 180ms; Esc/backdrop dismiss; focus trapped. **Menu/popover:** radius 12, item h 40–44, scale-in from anchor 150ms.
 - **Table:** hairline row rules, sticky header, row hover tint, numeric columns right-aligned with tabular figures; on mobile → cards, never horizontal squeeze.
 - **Chip/tag:** h 32–36, radius 8 or pill, 13.5/500; selected = accent-soft + accent text or filled.
@@ -129,7 +138,7 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 
 ## 10. Checklist
 - [ ] Look fits THIS product; palette from the approved pool; contrast verified; both themes designed
-- [ ] Background NOT cream; design NOT all-monochrome (real color story on every page); NO purple anywhere
+- [ ] Background NOT cream; design NOT all-monochrome (real color story on every page); NO purple or neon anywhere
 - [ ] Theme purity: light theme stays light, dark theme stays dark — the opposite family only as text/tiny accents
 - [ ] No matte/dusty colors — hues clean and clear, soft = alpha tint of the clear hue, never grayed
 - [ ] Space resilience: icon+text gaps guaranteed, `min-width: 0` flex text, shortage behaviour (truncate/wrap/stack) defined and stress-tested with long labels
@@ -139,12 +148,15 @@ The dock's motion is the product's signature — a dry or linear dock is a faile
 - [ ] Icon: user's own if provided; otherwise generated (if possible) or code-built SVG — bespoke, clean, minimal; never a default/stock favicon
 - [ ] Density: content stretches to the container lines, no hollow side margins, no inflated gaps — the page feels composed, not empty
 - [ ] Spinners: clean SVGIconify spinner-library picks, accent-tinted — no default spinner look
+- [ ] World standards: ≤100ms feedback + optimistic online actions, thumb-zone primaries, gesture/safe-area respect, human microcopy, WCAG AA
+- [ ] Size calibration: everything × 0.98 vs standard sites — nothing oversized; targets still ≥ 44px
+- [ ] Font: from the priority chain AND truly suited to this product's character
 - [ ] Clean & minimal; one focus per view; spacing rhythm; corners 8–12 (big only: dock/modals/hero/avatars/pills)
 - [ ] Linework: true 1px, one weight per role, aligned, no doubles; focus rings visible
 - [ ] Components in every state (incl. hover + focus-visible); forms labeled & kind; signature card first
 - [ ] Complete: skeleton / empty / error / success everywhere; zero layout shift
 - [ ] Motion: famous-clean techniques only, jelly springs, transform/opacity, interruptible, reduced-motion path
-- [ ] Dock/nav: ONE pill springing between items with jelly stretch + icon pop — never stiff, linear or instant
+- [ ] Dock/nav: docked by default (floating GLASS only for online/social apps, always readable, center action flush or none); ONE pill springing between items with jelly stretch + icon pop — never stiff, linear or instant
 - [ ] Performance measured: LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 on throttled mid-range; budgets respected; lazy + split; **fast and light on every device**
 - [ ] Icons: from SVGIconify, whichever fit the product — clean and consistent, no old/simple packs; one font family; semantic landmarks; full keyboard path
 - [ ] (fa) Font by the priority chain (Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex) unless the user named one; RTL logical properties, Jalali, digit policy
