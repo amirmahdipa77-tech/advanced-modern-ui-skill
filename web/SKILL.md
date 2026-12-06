@@ -4,7 +4,7 @@ description: >-
   Design and build the BEST website / web-app UI — clean, minimal, simple, complete, with total creative freedom. Web ONLY, fully self-contained (native Android has its own separate skill: advanced-modern-ui). Colors FREE (monochrome + one accent is a first-class option, never mandatory); the web's famous clean animations (View Transitions, scroll-driven, Motion springs, GSAP, Lenis, FLIP) kept jelly-smooth; pixel-precise 1px linework; hard Core Web Vitals targets and strict weight budgets — ultra-fast, ultra-light, smooth on every device.
 ---
 
-# Advanced Modern Web UI — Web Skill (v1, condensed)
+# Advanced Modern Web UI — Web Skill (v2, condensed)
 
 Mission: the best UI this site can have. Clean, minimal, simple, complete, modern — at the level of Linear, Stripe, Vercel, Apple on the web. Precise rules, zero fluff.
 
@@ -69,11 +69,19 @@ Character: **jelly** — spring physics with a whisper of overshoot on playful e
 
 Banned: scroll-jacking in apps, autoplay carousels, cursor trails, blocking preloaders, parallax on width/height/top, animating layout properties.
 
+### Bottom dock / nav — jelly law (hard rule, never stiff)
+The dock's motion is the product's signature — a dry or linear dock is a failed dock.
+- **One sliding pill:** the active indicator is a SINGLE element that springs between items (Motion `layoutId` / FLIP / hand-rolled transform) — never per-item fades or instant swaps. Spring: indicator slide .72/480 (Motion spring or equivalent); pure-CSS fallback = `cubic-bezier(.22,1.4,.36,1)` 320ms on `transform` only.
+- **Jelly travel:** mid-flight the pill stretches slightly along the travel direction (`scaleX` 1.06–1.12, or width-overshoot via the spring) and settles with a whisper of overshoot; the arriving icon pops 1 → 1.18 → 1 on the same spring with a 1–2px y-bounce; labels crossfade/slide 6px, never blink.
+- **Press:** item scales .92 on the press spring (.55/900) and springs back — the pill follows the press, it doesn't wait for the route change.
+- **Dock entrance & hide:** entrance = rise 16px + fade on the entrance spring; in app-like products the dock may hide on scroll-down (translateY +120%, spring out) and spring back on scroll-up — content never jumps (dock is overlay/fixed, space reserved).
+- **Law:** transform/opacity only; NEVER animate `left/width/top` on the indicator; every flight interruptible — a tap mid-flight retargets the same spring from its current position/velocity, never restarts; reduced-motion → instant active swap + 120ms fades.
+
 ## 7. Components — pro spec (all states: default/hover/focus-visible/active/disabled/loading/error)
 - **Primary button:** accent bg, h 48–52, radius 10–12, 15.5/600, padding-x 22; hover = 5% darker/lighter; active = scale .98; one per view. **Secondary:** surface + 1px border. **Ghost:** text only. **Icon button:** 40–44 box, icon 22–24.
 - **Input:** h 50–54, radius 10–12, label above (13/500), helper/error below (12.5); focus = accent border + soft ring; error = danger border + message; correct `type`/`autocomplete` always.
 - **Card:** padding 16–20, radius 12, separator per depth language; hover (if clickable) = border-accent tint or translateY(−2px) + soft shadow, 150ms. Design the signature card first.
-- **Header/nav:** h 56–64, solid surface + hairline bottom, or floating pill dock (radius full, soft shadow, filled active pill). Mobile nav = sheet/menu, never a cramped row.
+- **Header/nav:** h 56–64, solid surface + hairline bottom, or floating pill dock (radius full, soft shadow, filled active pill, **jelly motion per §6 dock law — mandatory**). Mobile nav = sheet/menu, never a cramped row.
 - **Modal:** radius 16–20, padding 24, scrim black 40%, scale-in .96→1 + fade 180ms; Esc/backdrop dismiss; focus trapped. **Menu/popover:** radius 12, item h 40–44, scale-in from anchor 150ms.
 - **Table:** hairline row rules, sticky header, row hover tint, numeric columns right-aligned with tabular figures; on mobile → cards, never horizontal squeeze.
 - **Chip/tag:** h 32–36, radius 8 or pill, 13.5/500; selected = accent-soft + accent text or filled.
@@ -102,10 +110,11 @@ Banned: scroll-jacking in apps, autoplay carousels, cursor trails, blocking prel
 - [ ] Components in every state (incl. hover + focus-visible); forms labeled & kind; signature card first
 - [ ] Complete: skeleton / empty / error / success everywhere; zero layout shift
 - [ ] Motion: famous-clean techniques only, jelly springs, transform/opacity, interruptible, reduced-motion path
+- [ ] Dock/nav: ONE pill springing between items with jelly stretch + icon pop — never stiff, linear or instant
 - [ ] Performance measured: LCP ≤ 1.8s, INP ≤ 200ms, CLS ≤ 0.05 on throttled mid-range; budgets respected; lazy + split; **fast and light on every device**
 - [ ] One icon family, one font family; semantic landmarks; full keyboard path
 - [ ] (fa) Vazirmatn, RTL logical properties, Jalali, digit policy
 
 ---
 *AmPa Studio — the web. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
-*v1 — web only, condensed. Native Android has its own skill: advanced-modern-ui.*
+*v2 — web only, condensed. Native Android has its own skill: advanced-modern-ui.*
