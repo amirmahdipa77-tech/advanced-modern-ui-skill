@@ -1,6 +1,7 @@
 ---
 name: advanced-modern-ui
-description: Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language), then web and mini apps. Load this skill for ANY UI work. Colors are FREE — no fixed palette, no forced scheme: monochrome (white/black/grays) + one accent is one strong option, full color is another; pick what fits THIS product, cleanly. Motion is jelly-smooth spring physics, engineered to never jank or hang. Linework (borders, dividers, strokes) is pixel-precise. Apps are ultra-light and smooth on EVERY device, low-end included. Corners restrained (8–12 normal radius). Floating pill bottom bar, grouped cards, generous whitespace, quiet confidence.
+description: >-
+  Design and build the BEST possible UI for each product — modern, clean, minimal, simple and complete, with total creative freedom. Android first (native Kotlin / Jetpack Compose with a fully CUSTOM design system — never stock Material 3 looks, never Material 3 visual language), then web and mini apps. Load this skill for ANY UI work. Colors are FREE — no fixed palette, no forced scheme: monochrome (white/black/grays) + one accent is one strong option, full color is another; pick what fits THIS product, cleanly. Motion is jelly-smooth spring physics, engineered to never jank or hang. Linework (borders, dividers, strokes) is pixel-precise. Apps are ultra-light and smooth on EVERY device, low-end included. Corners restrained (8–12 normal radius). Floating pill bottom bar, grouped cards, generous whitespace, quiet confidence.
 ---
 
 # Advanced Modern UI — Design Skill (v2)
@@ -86,7 +87,7 @@ Every line in the UI — borders, dividers, strokes, outlines, chart lines — i
 - **Crisp at every density:** lines snap to whole physical pixels (avoid fractional dp offsets that smear into gray blur); test at mdpi and xxxhdpi — a line that looks gray-fuzzy on either is wrong.
 - **Color discipline:** lines use the border token (light: black at 6–8% alpha or the ramp's border step; dark: white at 8–10% alpha). Never pure black lines on white, never random gray hexes per component.
 - **Geometry lines count too:** progress tracks, sliders, chart axes, table rules, dashed connectors — same weights, same token, rounded caps where the product's corner character is soft.
-- **Focus/selected outlines** are the only lines allowed to be accent-colored and thicker (1.5–2px) — that's how users read them as "active".
+- **Focus/selected outlines** are the only lines allowed to be accent-colored and thicker (1.5–2px) — that's how users read them as \"active\".
 
 ## 5. ANDROID — the priority platform
 
@@ -139,7 +140,7 @@ Motion character: **jelly** — soft springs with a whisper of overshoot on play
 Rules: overshoot only where playful (press, toggle, snap-back); never on text, numbers, or page transitions. Page/screen transitions: shared-element where identities match, else fade + 12px slide, 250–320ms. List entrances: stagger 24ms/item, max 8 items, `animateItem` / item placement springs on reorder. Pull states, swipe-to-dismiss and draggable elements follow the finger 1:1 and release into the snap-back spring.
 
 ### Web / other stacks
-Same numbers: springs via Motion/Framer Motion (`type:"spring", stiffness, damping` ≈ table), GSAP `elastic.out` only for playful accents at low amplitude; Lottie for crafted moments (success check, empty state, onboarding) at ≤ 500KB JSON, dotLottie preferred; Rive for stateful interactive animation.
+Same numbers: springs via Motion/Framer Motion (`type:\"spring\", stiffness, damping` ≈ table), GSAP `elastic.out` only for playful accents at low amplitude; Lottie for crafted moments (success check, empty state, onboarding) at ≤ 500KB JSON, dotLottie preferred; Rive for stateful interactive animation.
 
 ### Motion hygiene
 - Animate ONLY transform (scale/translate/rotation) and alpha — GPU-cheap. NEVER animate layout dimensions, padding, or text size in a loop.
@@ -178,7 +179,7 @@ The app must feel premium on a flagship AND on a 2–3GB-RAM budget phone. Desig
 1. Reproduce in release build on a real mid-range device (never trust the emulator or debug build).
 2. Find the frame drops (Android Studio Profiler / Perfetto / Macrobenchmark frame timing).
 3. Usual suspects in order: state read too high in the tree → move it down/defer it; unstable params recomposing the world → stabilize; image too big → size it; layout animation → graphicsLayer; main-thread IO → move it off.
-4. Re-measure. "Feels smooth" is not a measurement.
+4. Re-measure. \"Feels smooth\" is not a measurement.
 
 ## 9. Icons — rules + best sources
 
@@ -209,12 +210,12 @@ Android: ship icons as vector drawables or a tiny custom `Icon` composable drawi
 
 ## 11. Persian / RTL
 
-- Full RTL: layout mirrors; directional icons (back, send, arrows) mirror, symmetric ones don't. Compose: `LocalLayoutDirection = LayoutDirection.Rtl`; web: `dir="rtl"`.
+- Full RTL: layout mirrors; directional icons (back, send, arrows) mirror, symmetric ones don't. Compose: `LocalLayoutDirection = LayoutDirection.Rtl`; web: `dir=\"rtl\"`.
 - Font: **Vazirmatn** (400/500/700 usually enough). Latin words/numbers inside Persian text keep the same font for a unified look.
 - Digits: pick ONE policy per product (Persian digits for fa content; Latin for codes, prices in technical contexts) and apply it everywhere.
 - Dates: Jalali (شمسی) via a real Jalali library — never hand-rolled conversion.
 - Persian text runs ~15% longer than English: flexible containers, no fixed-width text boxes, test longest realistic strings.
-- Bidi isolation (`dir="auto"`, unicode isolates) for usernames, URLs, codes inside Persian sentences.
+- Bidi isolation (`dir=\"auto\"`, unicode isolates) for usernames, URLs, codes inside Persian sentences.
 
 ## 12. Accessibility minimums
 
@@ -246,7 +247,7 @@ Contrast ≥ 4.5:1 body / ≥ 3:1 large text, both themes • touch targets ≥ 
 - [ ] One icon family; one font family; haptics only on key actions
 - [ ] (fa) Vazirmatn, RTL mirroring, Jalali, digit policy
 - [ ] Final test: open the best competitor — does ours belong next to it?
-
+"
 ---
 *AmPa Studio — the best UI for every product. Clean. Minimal. Simple. Jelly-smooth. Awesome.*
 *v2 — unrestricted colors, monochrome-friendly, spring-motion system, zero-jank engineering.*
