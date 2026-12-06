@@ -10,7 +10,7 @@ Mission: the best UI this product can have. Clean, minimal, simple, complete, mo
 
 ## 1. Principles
 - **Best fit wins:** the look follows the product, audience and content — never a template.
-- **Original per product (hard rule):** every product's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over.
+- **Original per product (hard rule):** every product's design is derived from ITS subject, content and audience — old, generic, copy-paste design is banned. Each product earns at least one signature structure/element that belongs to it alone. Same design language ≠ same design: if another product's content could be swapped in and the design wouldn't notice, start over. This applies EVERYWHERE — every screen, section and component; no recycled corner anywhere in the product.
 - **Clean & minimal:** nothing on screen without a job; one focus per screen; generous whitespace; calm hierarchy.
 - **Simple:** a first-time user succeeds without instructions; one obvious primary action per screen.
 - **Complete:** every screen ships loading / empty / error / success / offline states.
@@ -18,6 +18,13 @@ Mission: the best UI this product can have. Clean, minimal, simple, complete, mo
 - **Real icons only** (from SVGIconify, §8); emoji live in user content, never in UI chrome.
 - **NEVER Material 3's look:** no stock Material components, color roles, ripple/elevation language, corner-FAB clichés. Compose is only the toolkit; the design is 100% custom.
 - **Performance is design:** a dropped frame is a design bug (§7 is mandatory).
+
+### World-standard additions (always on)
+- **100ms acknowledgement:** every tap/click shows feedback within 100ms; online actions are optimistic (apply instantly, roll back honestly on failure) — waiting is designed, never dead air.
+- **Thumb-zone ergonomics:** primary actions live in the natural thumb arc (bottom third on phones); nothing critical hides in far corners.
+- **Gesture & safe-area respect:** no actions under gesture bars, notches or system edges; app gestures never fight system gestures.
+- **Microcopy standard:** buttons say exactly what happens (verb + object); errors speak human and name the fix; empty states teach the first action. No lorem ipsum, no raw error codes as UI.
+- **Accessibility is law, not polish:** WCAG AA contrast (body 4.5:1 · large/UI 3:1), nothing communicated by color alone, focus order follows reading order, fully usable at large text sizes.
 
 ### Naming — when the product has no name yet
 Inventing the name is part of the job; never ship a placeholder or a generic working title.
@@ -32,14 +39,14 @@ Inventing the name is part of the job; never ship a placeholder or a generic wor
 - Never ship a default launcher icon, a stock glyph in a circle, or a letter-in-a-box placeholder as the final icon.
 
 ## 2. The reference feel (baseline, adaptable)
-Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero surface may invert (dark on light or light on dark) carrying the key figure in big quiet numbers. Navigation = **floating pill bottom bar**: inset 16–20, full-pill radius, soft shadow, icon+label items, active item a filled pill (dark or accent), optional raised round center button. Thin outline icons. Accents tiny and soft (a dot, a caption, one filled pill) — never a color flood.
+Clean neutral backgrounds — white / light gray / black / deep charcoal. **Backgrounds are never cream.** Content in grouped cards on a quiet background; one hero surface may invert (dark on light or light on dark) carrying the key figure in big quiet numbers. Navigation = **docked bottom bar** by default (§5) — solid, clean, soft-moving; floating **glass** only for online/social apps. Thin outline icons. Accents tiny and soft (a dot, a caption, one filled pill) — never a color flood.
 
 ## 3. Colors — free, one method
 No house palette, no forced scheme.
 1. Let the product's world nominate the hue family.
 2. Structure: neutral ramp (bg → surface → raised → border → text-2 → text-1) + ONE primary accent (+ ≤1 support) + semantics (success/warning/danger/info) for meaning only.
 3. **Not all monochrome (hard rule):** a fully monochrome UI is NOT a finished design, and monochrome is never the style — it is only the stage. Neutrals hold the chrome; COLOR does the talking: a real accent used meaningfully, plus supporting hues wherever content calls for them, present on every screen — not sprinkled on one. Clean and controlled, never a color flood.
-4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned (see §2); a Claude-cream tint may appear only as a small surface/accent detail, never as the background.
+4. **Banned:** purple/violet as an accent or UI color — it cheapens this design language. **Cream backgrounds** — banned (see §2); a Claude-cream tint may appear only as a small surface/accent detail, never as the background. **Neon / eye-burning colors** — banned everywhere, accents included; color is clean and clear (rule 10), never fluorescent.
 5. **Approved color pool (pick per product — dozens of clean hues):** bold red · Telegram blue (#2AABEE family) · moss/swamp green · Claude cream (surfaces only) · plus the wider clean pool — teals, cyans, ambers, oranges, pinks, limes, warm grays — always ramped (rule 6) and contrast-checked. The product's world picks from the pool; taste decides, the pool keeps it clean.
 6. Build ramps, not random shades (accent needs: solid, soft bg at 8–12% alpha, border tint, on-accent text). Dark theme: higher surfaces lighter. Light: cards whiter/one step deeper.
 7. Contrast law: body ≥ 4.5:1, large text ≥ 3:1, BOTH themes — verified, not eyeballed.
@@ -51,8 +58,9 @@ Starter recipes (adjustable, never mandatory): mono+blue `#2563EB` · mono+green
 
 ## 4. Foundations
 - **Spacing:** base 4; values only from 4/8/12/16/20/24/32/40/48/64. Screen padding 16 (20–24 large). Card padding 16 (hero 20). Grouped-card gap 12–16; section gap 24–32. Proximity = meaning.
+- **Size calibration (hard rule):** content and components run **2% smaller than ordinary, standard apps — everything × 0.98**: component heights, type sizes, paddings, icon sizes, radii. Nothing oversized or chunky anywhere; the tightening is uniform, so the size ladder and its relationships (§4 alignment) stay exact — the UI simply reads finer and more refined than stock. Exception: touch targets keep their accessible minimum (≥ 48dp) via invisible padding — visual size shrinks, tap size doesn't.
 - **Density discipline (hard rule):** spacing separates — it never empties. Screen padding stays **16** on phones (larger only on tablets); cards stretch to the padding lines, never narrower with hollow margins at the phone's sides; gaps come only from the §4 scale and are never inflated to "fill" a screen. A screen that looks half-empty with content floating in the middle is a bug: compose the full width, balance the density, let content own the space.
-- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — take the first that fits the product's feel/weights; if the user names a font, theirs wins. Latin-only products: Inter default. Self-host subset woff2 in assets (≤ 4 weights). Scale (sp): Display 30/700 · H1 24/700 · H2 20/600 · Title 17/600 · Body 15.5–16/400 (lh 1.55) · Caption 13 · Micro 11.5–12/500. Tabular figures for money/stats.
+- **Type:** one family. **Font priority when the user names none (Persian products, in this exact order): Rubik → Vazirmatn → Sahel → Samim → Estedad → Shabnam → Plex** — take the first that fits the product's feel/weights; if the user names a font, theirs wins. **The font must suit THIS product** — clean rendering, the right weights for its character; a beautiful font on the wrong product is a wrong font. Latin-only products: Inter default. Self-host subset woff2 in assets (≤ 4 weights). Scale (sp): Display 30/700 · H1 24/700 · H2 20/600 · Title 17/600 · Body 15.5–16/400 (lh 1.55) · Caption 13 · Micro 11.5–12/500. Tabular figures for money/stats.
 - **Corners (hard rule):** normal radius **8–12** (cards 12, buttons/inputs 10–12, images 8–12). Big rounding ONLY for important pieces: pill bar (full), sheets (20–24 top), hero (16–20), avatars/pills (full). Nested radius = outer − padding (min 4).
 - **Depth:** ONE language per product — flat+1px borders, OR single soft shadows (`0 4px 16px rgba(0,0,0,.06)`, none in dark), OR tonal steps. Floating elements may always use a soft shadow. Never stack separator types on one edge.
 - **Layout:** one focus column for flows; lists for content, 2-col grids for visual media only; safe areas always; touch targets ≥ 48dp, ≥ 8dp apart; sticky = top bar and/or pill bar only.
@@ -76,7 +84,7 @@ Native **Kotlin + Jetpack Compose** (Java/Views: same design via custom drawable
 - **Theme first:** `AppColors` (light+dark), `AppTypography`, `AppShapes` as own objects/CompositionLocals. Zero ad-hoc hex/dp in screens. Theme switching animates with the Telegram circular reveal (§7 — mandatory).
 - **Component kit before screens** (§6, all states), then screens are assembly.
 - **Edge-to-edge** (`enableEdgeToEdge`, `WindowInsets.safeDrawing`), bar-icon contrast per theme.
-- **Navigation:** custom pill bar (3–5 destinations) on phones; matching custom rail / list-detail via window size classes on tablets/foldables; predictive back enabled and respected.
+- **Navigation — bottom bar law (hard rule):** DEFAULT = **docked bar**: full-width solid surface, hairline top border, 3–5 icon+label destinations, filled-pill active indicator sliding on the jelly spring (§7), safe-area padding, predictive back respected; tablets/foldables get a matching custom rail / list-detail via window size classes. **Floating is the exception — online/social apps only** (messengers, feeds, communities): the bar floats as **glass** — real backdrop blur + translucent surface + 1px light border, ALWAYS readable over any content (it must never melt into the app or vanish over busy backgrounds), and optimized (blur on the bar's area only, cheap). **Center action:** only if the product truly needs one, and then a filled round button sitting INSIDE the bar, flush with the items — never a protruding blob that breaks the bar's line; most products have none.
 - **System surfaces:** adaptive icon (+ monochrome themed variant), SplashScreen API in product style, Glance widgets matching, app shortcuts for power actions.
 - **Details:** contentDescription on every actionable icon; survives 1.3× font scale; RTL mirroring; haptics only on key actions; images via Coil — exact-size requests, crossfade 200ms, surface placeholders, fixed aspect ratios (zero layout shift).
 
@@ -129,7 +137,7 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 
 ## 10. Checklist
 - [ ] Look fits THIS product; palette from the approved pool, contrast verified, both themes designed
-- [ ] Background NOT cream; design NOT all-monochrome (real color story on every screen); NO purple anywhere
+- [ ] Background NOT cream; design NOT all-monochrome (real color story on every screen); NO purple or neon anywhere
 - [ ] Theme purity: light theme stays light, dark theme stays dark — the opposite family only as text/tiny accents
 - [ ] No matte/dusty colors — hues clean and clear, soft = alpha tint of the clear hue, never grayed
 - [ ] Space resilience: icon+text gaps guaranteed, no fixed-width text containers, shortage behaviour (truncate/wrap/stack) defined and stress-tested with long labels
@@ -139,10 +147,13 @@ Illustrations (one style, recolored to palette): unDraw, Storyset, Open Peeps, H
 - [ ] Icon: user's own if provided; otherwise generated (if possible) or code-built — bespoke, clean, minimal; never a default/stock icon
 - [ ] Density: padding 16, cards stretch to the lines, no hollow side margins, no inflated gaps — the screen feels composed, not empty
 - [ ] Spinners: clean SVGIconify spinner-library picks, accent-tinted — no stock spinner look
+- [ ] World standards: ≤100ms feedback + optimistic online actions, thumb-zone primaries, gesture/safe-area respect, human microcopy, WCAG AA
+- [ ] Size calibration: everything × 0.98 vs standard apps — nothing oversized; touch targets still ≥ 48dp
+- [ ] Font: from the priority chain AND truly suited to this product's character
 - [ ] Zero Material 3 look; 100% custom system; clean & minimal; one focus per screen
 - [ ] Corners 8–12 normal; big rounding only on pill bar / sheets / hero / avatars / pills
 - [ ] Linework: true 1px hairlines, one weight per role, aligned insets, no double separators, crisp at all densities
-- [ ] Pill bottom bar with filled active pill; targets ≥ 48dp; components in every state; inputs labeled
+- [ ] Bottom bar per the law: docked + solid by default; floating GLASS only for online/social apps and always readable; center action flush-inside or none; jelly indicator; targets ≥ 48dp; components in every state; inputs labeled
 - [ ] Complete: skeleton / empty / error / success / offline everywhere
 - [ ] Motion: spring table applied, jelly where playful, transform/alpha only, interruptible, reduced-motion fallback
 - [ ] Theme change = Telegram circular reveal from the toggle's tap point (500–650ms, no overshoot); fade only for automatic/secure/reduced-motion cases
