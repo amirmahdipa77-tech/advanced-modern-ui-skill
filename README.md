@@ -4,8 +4,6 @@
 > clean, minimal, simple, complete — colors free, motion jelly-smooth, linework pixel-precise, ultra-light and fast on every device.
 > By **AmPa Studio**
 > See [CHANGELOG.md](CHANGELOG.md) for what has changed in each update.
->
-> 
 
 | Skill | For | File |
 |---|---|---|
